@@ -12,6 +12,7 @@ interface Props {
   sectionScroll?: boolean;
   navColor?: string;
   navMuted?: string;
+  navBackground?: string;
 }
 
 const {
@@ -22,17 +23,22 @@ const {
   sectionScroll = false,
   navColor,
   navMuted,
+  navBackground,
 } = Astro.props;
 
-const navStyle = navColor || navMuted
-  ? `--person-nav-color:${navColor ?? ''};--person-nav-muted:${navMuted ?? ''}`
-  : undefined;
+const navStyle = [
+  navColor && `--person-nav-color:${navColor}`,
+  navMuted && `--person-nav-muted:${navMuted}`,
+  navBackground && `--person-nav-bg:${navBackground}`,
+]
+  .filter(Boolean)
+  .join(";") || undefined;
 ---
 
 <html lang="es" class:list={{ "section-scroll-page": sectionScroll }}>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={`https://producciones.saxeventos.cl${Astro.url.pathname}`} />

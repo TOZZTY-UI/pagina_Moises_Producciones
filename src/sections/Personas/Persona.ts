@@ -69,16 +69,57 @@ if (lenisCleanup) {
 
 if (carousel && stage && intro && track && slides.length > 1) {
   const media = gsap.matchMedia()
-  media.add('(min-width: 801px) and (prefers-reduced-motion: no-preference)', () => {
+  media.add('(prefers-reduced-motion: no-preference)', () => {
     carousel.classList.add('has-personas-sequence')
     const sequence = gsap.timeline({ paused: true })
+    const compactLayout = () => stage.clientWidth < 64 * 16
+    const compactSideBySide = () => compactLayout() && stage.clientWidth > stage.clientHeight * 1.15
+    const tabletLayout = () => compactLayout() && !compactSideBySide() && stage.clientWidth >= 600
+    const phonePortraitLayout = () =>
+      compactLayout() && !compactSideBySide() && stage.clientWidth < 600
+    const compactScale = () => {
+      if (tabletLayout()) return 1.35
+      if (phonePortraitLayout()) return 0.85
+      const height = Math.max(1, stage.clientHeight)
+      const widthScale = gsap.utils.clamp(
+        0.68,
+        1,
+        0.68 + ((stage.clientWidth - 390) * 0.32) / 378,
+      )
+      const heightScale = gsap.utils.clamp(0.68, 1, (height - 80) / height)
+      return Math.min(widthScale, heightScale)
+    }
+    const layoutScale = () => compactLayout() ? compactScale() : 1
+    const layoutY = () => {
+      if (!compactLayout() || compactSideBySide()) return 0
+      if (tabletLayout()) return -Math.min(150, stage.clientHeight * 0.19)
+      if (phonePortraitLayout()) return -Math.min(40, stage.clientHeight * 0.06)
+      return -Math.min(120, stage.clientHeight * 0.14)
+    }
+    const layoutOrigin = () => compactLayout() && !compactSideBySide() ? 'center top' : 'center center'
     const groupScale = () => Math.min(
       1,
-      (stage.clientWidth - 32) / track.offsetWidth,
-      track.clientHeight / slides[0].offsetHeight,
+      Math.max(1, stage.clientWidth - 32) / Math.max(
+        1,
+        track.offsetWidth - slides[0].offsetWidth + (Number(badges[0]?.dataset.cardWidth) || 240),
+      ),
+      track.clientHeight / Math.max(1, slides[0].offsetHeight),
     )
     const syncGroupScale = () => {
       if (track.dataset.view === 'group') gsap.set(track, { scale: groupScale() })
+    }
+    const syncActiveSlides = (index?: number) => {
+      slides.forEach((slide, slideIndex) => {
+        const active = index === undefined || slideIndex === index
+        const changed = slide.classList.contains('is-active') !== active
+        slide.classList.toggle('is-active', active)
+        slide.setAttribute('aria-hidden', String(!active))
+        slide.inert = !active
+        if (!changed) return
+        badges[slideIndex]?.dispatchEvent(new CustomEvent('lanyard:visibility', {
+          detail: { active },
+        }))
+      })
     }
     const pull = (targets: typeof badges, direction: number) => {
       const velocity = sequence.scrollTrigger?.getVelocity() ?? 0
@@ -91,8 +132,9 @@ if (carousel && stage && intro && track && slides.length > 1) {
 
     // Keep the first frame deterministic. In particular, don't let a later
     // slide's initial state hide the first card while the group is still shown.
+    syncActiveSlides()
     gsap.set(track, { x: 0, scale: groupScale(), attr: { 'data-view': 'group' } })
-    gsap.set(slides, { x: 0, scale: 1, autoAlpha: 1 })
+    gsap.set(slides, { x: 0, y: 0, scale: 1, autoAlpha: 1 })
     gsap.set(details, { x: 0, autoAlpha: 0 })
     gsap.set(intro, { autoAlpha: 1 })
 
@@ -117,7 +159,7 @@ if (carousel && stage && intro && track && slides.length > 1) {
       // The gallery is fully gone before the individual pass starts. Reset
       // every slide's transform as well as its visibility so no old slot
       // position leaks into the next phase.
-      .set(slides, { x: 0, scale: 1, autoAlpha: 0 })
+      .set(slides, { x: 0, y: 0, scale: 1, autoAlpha: 0 })
       .set(details, { x: 0, autoAlpha: 0 })
       .set(track, { x: 0, scale: 1, attr: { 'data-view': 'individual' } })
 
@@ -126,7 +168,11 @@ if (carousel && stage && intro && track && slides.length > 1) {
       // Layout stays in one row. Move the whole badge (pins, canvas and card)
       // relative to its slot, so a change of person never cuts the cord.
       const center = () => (track.offsetWidth - slide.offsetWidth) / 2 - slide.offsetLeft
-      const focusOffset = () => Math.min(stage.clientWidth * 0.25, 360)
+      const focusOffset = () => {
+        if (!compactLayout()) return Math.min(stage.clientWidth * 0.25, 360)
+        if (compactSideBySide()) return -Math.min(stage.clientWidth * 0.25, 240)
+        return 0
+      }
       const focus = () => center() + focusOffset()
       const offRight = () => focus() + (stage.clientWidth + slide.offsetWidth) / 2
       const badge = badges[index]
@@ -141,17 +187,25 @@ if (carousel && stage && intro && track && slides.length > 1) {
         if (detail) detail.inert = true
       }
       sequence
-        .set(slide, { x: offRight, scale: 1, autoAlpha: 0 })
+        .set(slide, {
+          x: offRight,
+          y: layoutY,
+          scale: layoutScale,
+          transformOrigin: layoutOrigin,
+          autoAlpha: 0,
+        })
         .set(detail, { x: -24, autoAlpha: 0 })
         .to(slide, {
           x: focus,
-          scale: () => Math.min(1, stage.clientHeight / slide.offsetHeight),
+          y: layoutY,
+          scale: layoutScale,
           autoAlpha: 1,
           duration: 0.4,
           ease: 'power2.out',
           immediateRender: false,
           onStart: () => {
             showFront()
+            syncActiveSlides(index)
             showDetail()
           },
           onUpdate: () => pull([badge], -1),
@@ -182,7 +236,7 @@ if (carousel && stage && intro && track && slides.length > 1) {
 
     // One timeline unit is one viewport of scrolling. Release the sticky stage
     // during the last exit so the next section arrives with the last card.
-    gsap.set(carousel, { height: `${(1 + sequence.duration() - exitDuration) * 100}svh` })
+    gsap.set(carousel, { height: `${(1 + sequence.duration() - exitDuration) * 100}dvh` })
     window.addEventListener('resize', syncGroupScale)
     ScrollTrigger.create({
       trigger: carousel,
@@ -195,13 +249,15 @@ if (carousel && stage && intro && track && slides.length > 1) {
     ScrollTrigger.refresh()
     return () => {
       window.removeEventListener('resize', syncGroupScale)
+      syncActiveSlides()
+      slides.forEach((slide) => slide.removeAttribute('aria-hidden'))
       carousel.classList.remove('has-personas-sequence')
     }
   })
   document.addEventListener('astro:before-swap', () => media.revert(), { once: true })
 }
 
-if (track && slides.length > 1 && controls && previousButton && nextButton && statusElement) {
+if (track && slides.length > 1 && controls && previousButton && nextButton && statusElement && motionPreference.matches) {
   const mobile = window.matchMedia('(max-width: 800px)')
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
   let current = -1

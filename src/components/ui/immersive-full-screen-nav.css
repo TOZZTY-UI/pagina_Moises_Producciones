@@ -1,0 +1,462 @@
+.site-header.immersive-nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 1200;
+  display: block;
+  width: 100%;
+  padding: 0;
+  pointer-events: none;
+  transition: transform 500ms cubic-bezier(.22, 1, .36, 1), opacity 500ms ease;
+}
+
+.site-header.immersive-nav[data-hidden="true"] {
+  transform: translateY(-120%);
+}
+
+body.hero-intro-pending .site-header.immersive-nav,
+body:has(.hero[data-hero-intro]) .site-header.immersive-nav {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-1.5rem);
+}
+
+.immersive-nav__bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  min-height: 5rem;
+  padding: max(.75rem, env(safe-area-inset-top)) clamp(1rem, 4vw, 4rem) .75rem;
+  pointer-events: auto;
+}
+
+.immersive-nav__brand {
+  display: inline-flex;
+  flex-direction: column;
+  gap: .12rem;
+  color: var(--person-nav-color, #f1eef0);
+  font-size: clamp(1.05rem, 1.7vw, 1.35rem);
+  font-weight: 800;
+  letter-spacing: -.04em;
+  line-height: .95;
+  text-decoration: none;
+}
+
+.immersive-nav__brand small {
+  color: var(--person-nav-muted, rgb(241 238 240 / .68));
+  font-size: .58rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.immersive-nav[data-open="true"] .immersive-nav__brand {
+  color: var(--person-nav-color, #f1eef0);
+}
+
+.immersive-nav[data-open="true"] .immersive-nav__brand small {
+  color: var(--person-nav-muted, rgb(241 238 240 / .68));
+}
+
+.immersive-nav__quick {
+  display: flex;
+  align-items: center;
+  gap: clamp(.8rem, 2vw, 1.8rem);
+  margin-left: auto;
+  margin-right: clamp(1rem, 2vw, 2rem);
+}
+
+.immersive-nav__quick-home {
+  color: var(--person-nav-color, #f1eef0);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -.05em;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.immersive-nav[data-open="true"] .immersive-nav__quick-home {
+  color: var(--person-nav-color, #f1eef0);
+}
+
+.immersive-nav__quick-home:focus-visible,
+.immersive-nav__brand:focus-visible,
+.immersive-nav__link:focus-visible,
+.immersive-nav__socials a:focus-visible,
+.immersive-nav__quick-socials a:focus-visible,
+.immersive-nav__toggle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
+}
+
+.immersive-nav__quick-socials,
+.immersive-nav__socials {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.immersive-nav__quick-socials a,
+.immersive-nav__socials a {
+  display: grid;
+  width: 1.75rem;
+  height: 1.75rem;
+  place-items: center;
+  color: var(--person-nav-color, #f1eef0);
+  transition: color 180ms ease, transform 180ms ease;
+}
+
+.immersive-nav__quick-socials a:hover,
+.immersive-nav__quick-socials a:focus-visible,
+.immersive-nav__socials a:hover,
+.immersive-nav__socials a:focus-visible {
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.immersive-nav__social-icon,
+.immersive-nav__social-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.immersive-nav__social-icon svg path {
+  fill: currentColor;
+}
+
+.immersive-nav__toggle {
+  display: grid;
+  flex: 0 0 auto;
+  margin-inline-start: auto;
+  width: 3rem;
+  height: 3rem;
+  place-content: center;
+  gap: .28rem;
+  padding: 0;
+  border: 1px solid rgb(241 238 240 / .42);
+  border-radius: 50%;
+  background: rgb(22 21 22 / .2);
+  color: var(--person-nav-color, #f1eef0);
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.immersive-nav__toggle:hover,
+.immersive-nav__toggle:focus-visible {
+  border-color: #f1eef0;
+  background: rgb(241 238 240 / .12);
+  transform: translateY(-2px);
+}
+
+.immersive-nav__toggle span {
+  display: block;
+  width: 1.1rem;
+  height: 1px;
+  background: currentColor;
+  transition: transform 420ms cubic-bezier(.22, 1, .36, 1), opacity 180ms ease;
+}
+
+.immersive-nav[data-open="true"] .immersive-nav__toggle {
+  color: var(--person-nav-color, #f1eef0);
+}
+
+.immersive-nav[data-open="true"] .immersive-nav__toggle span:first-child {
+  transform: translateY(.38rem) rotate(45deg);
+}
+
+.immersive-nav[data-open="true"] .immersive-nav__toggle span:nth-child(2) {
+  opacity: 0;
+}
+
+.immersive-nav[data-open="true"] .immersive-nav__toggle span:last-child {
+  transform: translateY(-.38rem) rotate(-45deg);
+}
+
+.immersive-nav__overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  overflow-x: hidden;
+  overflow-y: auto;
+  clip-path: polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%);
+  background: var(--person-nav-bg, #8e1a23);
+  color: var(--person-nav-color, #f1eef0);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  overscroll-behavior: contain;
+  will-change: clip-path;
+}
+
+.immersive-nav__overlay[data-open="true"] {
+  pointer-events: auto;
+}
+
+.immersive-nav__panel {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: clamp(2rem, 5vw, 5rem);
+  min-height: 100svh;
+  padding: clamp(7rem, 15vh, 10rem) clamp(1.2rem, 7vw, 8rem) clamp(1.5rem, 4vw, 3rem);
+}
+
+.immersive-nav__intro {
+  max-width: 34rem;
+}
+
+.immersive-nav__intro p,
+.immersive-nav__footer p {
+  margin: 0;
+  color: var(--person-nav-muted, rgb(241 238 240 / .76));
+  font-size: clamp(.85rem, 1.2vw, 1rem);
+  line-height: 1.45;
+}
+
+.immersive-nav__body {
+  display: grid;
+  grid-template-columns: minmax(17rem, .78fr) minmax(18rem, 1fr);
+  gap: clamp(2rem, 9vw, 10rem);
+  align-items: center;
+}
+
+.immersive-nav__links {
+  display: grid;
+  gap: .15rem;
+  width: max-content;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.immersive-nav__link {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: .7rem;
+  width: max-content;
+  max-width: 100%;
+  color: var(--person-nav-color, #f1eef0);
+  font-size: clamp(2.65rem, 5.8vw, 6rem);
+  font-weight: 400;
+  letter-spacing: -.055em;
+  line-height: .96;
+  text-decoration: none;
+}
+
+.immersive-nav__link-label {
+  display: inline-flex;
+  /*
+   * Keep the glyphs' ascenders and descenders visible. The previous hidden
+   * boundary was also clipping the font's natural leading at display sizes.
+   */
+  overflow: visible;
+  padding-block: .08em .12em;
+  margin-block: -.08em -.12em;
+}
+
+.immersive-nav__link-label > span {
+  display: inline-block;
+  transition: transform 450ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.immersive-nav__link:hover .immersive-nav__link-label > span,
+.immersive-nav__link:focus-visible .immersive-nav__link-label > span {
+  transform: translateY(-.08em);
+}
+
+.immersive-nav__link-arrow {
+  color: #b38e59;
+  font-size: clamp(1rem, 1.8vw, 1.8rem);
+  letter-spacing: 0;
+  opacity: 0;
+  transform: translateX(-.5rem);
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+.immersive-nav__link:hover .immersive-nav__link-arrow,
+.immersive-nav__link:focus-visible .immersive-nav__link-arrow,
+.immersive-nav__link[aria-current="page"] .immersive-nav__link-arrow,
+.immersive-nav__link[aria-current="location"] .immersive-nav__link-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.immersive-nav__link--contact {
+  color: #b38e59;
+}
+
+.immersive-nav__images {
+  display: grid;
+  grid-template-columns: 1.15fr .82fr 1fr;
+  gap: .7rem;
+  align-items: end;
+}
+
+.immersive-nav__images figure {
+  aspect-ratio: .78;
+  overflow: hidden;
+  margin: 0;
+  background: #6d171e;
+}
+
+.immersive-nav__images figure:nth-child(2) {
+  aspect-ratio: .94;
+  margin-bottom: 2.5rem;
+}
+
+.immersive-nav__images figure:nth-child(3) {
+  aspect-ratio: .7;
+  margin-bottom: 5rem;
+}
+
+.immersive-nav__images img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(.78) contrast(1.04);
+  transition: transform 700ms cubic-bezier(.22, 1, .36, 1), filter 500ms ease;
+}
+
+.immersive-nav__images figure:hover img {
+  filter: saturate(1) contrast(1);
+  transform: scale(1.045);
+}
+
+.immersive-nav__footer {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.immersive-nav__footer p {
+  color: var(--person-nav-muted, rgb(241 238 240 / .62));
+}
+
+.immersive-nav__socials a {
+  width: 2rem;
+  height: 2rem;
+  color: var(--person-nav-muted, rgb(241 238 240 / .76));
+}
+
+@media (max-width: 760px) {
+  .immersive-nav__bar {
+    min-height: 4.7rem;
+    padding-inline: 1rem;
+  }
+
+  .immersive-nav__brand {
+    font-size: 1rem;
+  }
+
+  .immersive-nav__quick {
+    gap: .65rem;
+    margin-right: .8rem;
+  }
+
+  .immersive-nav__quick-home {
+    font-size: 1.35rem;
+  }
+
+  .immersive-nav__quick-socials {
+    gap: .35rem;
+  }
+
+  .immersive-nav__quick-socials a {
+    width: 1.45rem;
+    height: 1.45rem;
+  }
+
+  .immersive-nav__toggle {
+    width: 2.8rem;
+    height: 2.8rem;
+  }
+
+  .immersive-nav__panel {
+    display: flex;
+    flex-direction: column;
+    gap: 2.4rem;
+    padding: 6.8rem 1.2rem 1.3rem;
+  }
+
+  .immersive-nav__body {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2.5rem;
+  }
+
+  .immersive-nav__link {
+    font-size: clamp(2.55rem, 11.5vw, 4.5rem);
+    line-height: .94;
+  }
+
+  .immersive-nav__images {
+    grid-template-columns: repeat(3, 1fr);
+    gap: .4rem;
+  }
+
+  .immersive-nav__images figure:nth-child(2) {
+    margin-bottom: 1.3rem;
+  }
+
+  .immersive-nav__images figure:nth-child(3) {
+    margin-bottom: 2.4rem;
+  }
+
+  .immersive-nav__footer {
+    display: grid;
+    gap: 1.2rem;
+  }
+}
+
+@media (max-width: 460px) {
+  .immersive-nav__brand small {
+    font-size: .5rem;
+  }
+
+  .immersive-nav__quick-home {
+    font-size: 1.2rem;
+  }
+
+  .immersive-nav__quick-socials {
+    display: none;
+  }
+
+  .immersive-nav__link {
+    font-size: clamp(2.35rem, 12.5vw, 3.8rem);
+    line-height: .94;
+  }
+
+  .immersive-nav__intro p {
+    max-width: 25ch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header.immersive-nav,
+  .immersive-nav__toggle,
+  .immersive-nav__toggle span,
+  .immersive-nav__quick-socials a,
+  .immersive-nav__socials a,
+  .immersive-nav__link-label > span,
+  .immersive-nav__link-arrow,
+  .immersive-nav__images img {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .immersive-nav__toggle,
+  .immersive-nav__overlay {
+    border: 1px solid CanvasText;
+  }
+}

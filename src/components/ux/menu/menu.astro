@@ -31,10 +31,29 @@ const menuItems = compact
 const visibleItems = compact
   ? menuItems.filter((item) => !item.sectionId)
   : menuItems;
+
+const menuImageModules = import.meta.glob(
+  [
+    "../../../assets/MoisesLarenas/images/*.{jpg,jpeg,png,webp}",
+    "../../../assets/DGviolinista/images/*.{jpg,jpeg,png,webp}",
+    "../../../assets/Manudelrey/images/*.{jpg,jpeg,png,webp}",
+    "../../../assets/FelipeMontupil/images/**/*.{jpg,jpeg,png,webp}",
+  ],
+  {
+    eager: true,
+    query: "?url",
+    import: "default",
+  },
+) as Record<string, string>;
+
+const menuImages = [
+  ...Object.values(menuImageModules),
+].filter((image): image is string => Boolean(image));
 ---
 
 <ResponsiveNavbar
   client:load
   items={visibleItems}
   compact={compact}
+  images={menuImages}
 />
