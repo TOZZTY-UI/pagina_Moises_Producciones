@@ -208,7 +208,7 @@ export default function ImmersiveFullscreenNav({
   const [activeHref, setActiveHref] = React.useState("");
   const [isHidden, setIsHidden] = React.useState(false);
   const [isInPersonas, setIsInPersonas] = React.useState(false);
-  const [menuImages, setMenuImages] = React.useState(() => images.slice(0, 3));
+  const [menuImages, setMenuImages] = React.useState(() => images.slice(0, 4));
 
   const rootRef = React.useRef<HTMLElement>(null);
   const overlayRef = React.useRef<HTMLElement>(null);
@@ -240,7 +240,7 @@ export default function ImmersiveFullscreenNav({
   const menuId = React.useId().replaceAll(":", "");
 
   const randomizeMenuImages = React.useCallback(() => {
-    setMenuImages(shuffle(images).slice(0, 3));
+    setMenuImages(shuffle(images).slice(0, 4));
   }, [images]);
 
   React.useEffect(() => {
@@ -813,7 +813,7 @@ export default function ImmersiveFullscreenNav({
               ))}
             </ul>
 
-             {menuImages.length > 0 && (
+             {isOpen && menuImages.length > 0 && (
                <div className="immersive-nav__images" aria-hidden="true">
                  {menuImages.map((image, index) => (
                    <figure
@@ -822,7 +822,7 @@ export default function ImmersiveFullscreenNav({
                       imageRefs.current[index] = element;
                     }}
                   >
-                    <img src={image} alt="" />
+                     <img src={image} alt="" loading="lazy" decoding="async" width="320" height="480" />
                   </figure>
                 ))}
               </div>

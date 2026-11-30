@@ -82,17 +82,17 @@ if (hero && !hero.dataset.heroAnimationReady) {
     ======================================== */
 
     const config = {
-      revealDuration: 1.8,
-      zoomDuration: 2,
+      revealDuration: 0.75,
+      zoomDuration: 1,
       zoomScale: 1.08,
 
-      sheenFadeDuration: 0.2,
+      sheenFadeDuration: 0.15,
 
-       titleStart: 2.05,
-       titleDuration: 0.8,
+       titleStart: 0.65,
+       titleDuration: 0.35,
 
-       footerStart: 2.35,
-      footerDuration: 0.75,
+       footerStart: 0.95,
+      footerDuration: 0.35,
     };
 
     /* ========================================
@@ -134,7 +134,7 @@ if (hero && !hero.dataset.heroAnimationReady) {
       () => {
 
         gsap.set(sheen, {
-          autoAlpha: 0,
+          opacity: 0,
         });
 
         gsap.set(image, {
@@ -142,7 +142,7 @@ if (hero && !hero.dataset.heroAnimationReady) {
         });
 
         gsap.set([title, footer], {
-          autoAlpha: 1,
+          opacity: 1,
           clearProps: 'filter,transform',
         });
         finishIntro();
@@ -208,17 +208,17 @@ if (hero && !hero.dataset.heroAnimationReady) {
         });
 
         gsap.set(sheen, {
-          autoAlpha: 1,
+          opacity: 1,
         });
 
         gsap.set(title, {
-          autoAlpha: 0,
+          opacity: 0,
           y: 18,
           filter: 'blur(8px)',
         });
 
         gsap.set(footer, {
-          autoAlpha: 0,
+          opacity: 0,
           y: 14,
         });
 
@@ -298,7 +298,7 @@ if (hero && !hero.dataset.heroAnimationReady) {
           .to(
             sheen,
             {
-              autoAlpha: 0,
+              opacity: 0,
 
               duration: config.sheenFadeDuration,
 
@@ -314,7 +314,7 @@ if (hero && !hero.dataset.heroAnimationReady) {
           .to(
             title,
             {
-              autoAlpha: 1,
+              opacity: 1,
 
               y: 0,
 
@@ -333,7 +333,7 @@ if (hero && !hero.dataset.heroAnimationReady) {
           .to(
             footer,
             {
-              autoAlpha: 1,
+              opacity: 1,
 
               y: 0,
 

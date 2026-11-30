@@ -28,11 +28,16 @@ const { persona } = Astro.props;
 <LandingPage
   title={`${persona.name} | Moisés Producciones`}
   showPreloader={false}
+  showMenu={false}
   personPage
   navColor={persona.foreground}
   navMuted={persona.mutedForeground}
   navBackground={persona.background}
 >
+    <a class="person-page__back" href="/" aria-label="Volver a SaxEventos Producciones">
+      <span aria-hidden="true">←</span>
+      Volver atrás
+    </a>
     <main
       class="person-page"
       data-person-page

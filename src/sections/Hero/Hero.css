@@ -171,9 +171,7 @@
   mix-blend-mode: screen;
 
   opacity: 0;
-  visibility: hidden;
-
-  will-change: left, opacity;
+  will-change: transform, opacity;
 }
 
 /* ========================================

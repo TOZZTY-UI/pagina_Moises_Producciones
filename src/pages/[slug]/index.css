@@ -1,4 +1,37 @@
+.person-page__back {
+  position: absolute;
+  top: clamp(1.5rem, 4vw, 3rem);
+  left: clamp(1.5rem, 8vw, 8rem);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  min-height: 44px;
+  color: var(--person-ink, #b38e59);
+  font-size: .8rem;
+  letter-spacing: .12em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.person-page__back span {
+  font-size: 1.35rem;
+  line-height: 1;
+  transition: transform .2s ease;
+}
+
+.person-page__back:hover span,
+.person-page__back:focus-visible span {
+  transform: translateX(-.25rem);
+}
+
+.person-page__back:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: .35rem;
+}
+
 .person-page {
+  position: relative;
   min-height: 78svh;
   padding: clamp(8rem, 16vw, 13rem) clamp(1.5rem, 8vw, 8rem) 5rem;
   background: var(--person-bg, #161516);

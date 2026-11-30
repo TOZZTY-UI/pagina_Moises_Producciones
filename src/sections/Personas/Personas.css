@@ -228,7 +228,8 @@
 .personas-details {
   position: absolute;
   inset: 0;
-  z-index: 3;
+  /* Keep profile actions above the lanyard canvas so they remain clickable. */
+  z-index: 999;
   pointer-events: none;
 }
 
@@ -281,6 +282,8 @@
 }
 
 .personas-detail-link {
+  position: relative;
+  z-index: 1000;
   display: inline-flex;
   align-items: center;
   gap: .6rem;

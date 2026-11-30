@@ -8,6 +8,7 @@ interface Props {
   title?: string;
   description?: string;
   showPreloader?: boolean;
+  showMenu?: boolean;
   personPage?: boolean;
   sectionScroll?: boolean;
   navColor?: string;
@@ -19,6 +20,7 @@ const {
   title = "Moisés Producciones",
   description = "Música en vivo y fotografía para bodas, celebraciones y eventos corporativos.",
   showPreloader = true,
+  showMenu = true,
   personPage = false,
   sectionScroll = false,
   navColor,
@@ -50,7 +52,7 @@ const navStyle = [
   <body style={navStyle} data-protected-page>
 
     {showPreloader && <Preloader />}
-    <Menu compact={personPage} />
+    {showMenu && <Menu compact={personPage} />}
     <slot />
     <div id="page-curtain" aria-hidden="true"></div>
     <Footer />
