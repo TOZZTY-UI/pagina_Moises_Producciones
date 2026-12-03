@@ -1,6 +1,59 @@
 /* ========================================
    HERO PRINCIPAL
 ======================================== */
+.cta {
+    border: none;
+    background: none;
+    cursor: pointer;
+  }
+
+  .cta span {
+    padding-bottom: 7px;
+    letter-spacing: 4px;
+    font-size: 14px;
+    padding-right: 15px;
+    text-transform: uppercase;
+  }
+
+  .cta svg {
+    transform: translateX(-8px);
+    transition: all 0.3s ease;
+  }
+
+  .cta:hover svg {
+    transform: translateX(0);
+  }
+
+  .cta:active svg {
+    transform: scale(0.9);
+  }
+
+  .hover-underline-animation {
+    position: relative;
+    color: rgb(255, 255, 255);
+    padding-bottom: 20px;
+  }
+
+  .hover-underline-animation:after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    transform: scaleX(0);
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: #ffffff;
+    transform-origin: bottom right;
+    transition: transform 0.25s ease-out;
+  }
+
+  .cta:hover .hover-underline-animation:after {
+    transform: scaleX(1);
+    transform-origin: bottom left;
+  }
+  #arrow-horizontal{
+    fill: #ffffff;
+  }
 
 .hero {
   --hero-spacing: clamp(1.25rem, 6vw, 6rem);
@@ -215,23 +268,6 @@
 
 
 /* ========================================
-   BLOQUEO DEL SCROLL
-======================================== */
-
-html.hero-scroll-locked,
-body.hero-scroll-locked {
-  overflow: hidden;
-  overscroll-behavior: none;
-}
-
-/* Sin recorrido, tampoco el foco ni un enlace de sección pueden adelantar la intro. */
-body.hero-scroll-locked {
-  height: 100svh;
-  overflow: clip;
-}
-
-
-/* ========================================
    CONTENEDOR PRINCIPAL
 ======================================== */
 
@@ -313,6 +349,13 @@ body.hero-scroll-locked {
 
 }
 
+.hero__actions {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
 
 /* ========================================
    DESCRIPCIÓN
@@ -362,7 +405,10 @@ body.hero-scroll-locked {
   height: auto;
   pointer-events: none;
   filter: drop-shadow(0 0 0 #fffdef);
-  transition: all 1s cubic-bezier(.05, .83, .43, .96);
+  transition:
+    top 1s cubic-bezier(.05, .83, .43, .96),
+    left 1s cubic-bezier(.05, .83, .43, .96),
+    filter 1s cubic-bezier(.05, .83, .43, .96);
 }
 
 .hero__star svg {
@@ -469,6 +515,32 @@ body.hero-scroll-locked {
   outline-offset: 4px;
 }
 
+.hero__cta.btn.btn-arrow.btn-border {
+  min-height: 48px;
+  padding: 1rem 1.35rem;
+  border: 2px solid var(--palette-white, #f1eef0);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--palette-white, #f1eef0);
+  font-size: .9rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  transition: background-color 300ms ease-out, color 300ms ease-out;
+}
+
+.hero__cta.btn.btn-arrow.btn-border:hover,
+.hero__cta.btn.btn-arrow.btn-border:focus-visible {
+  background: var(--palette-white, #f1eef0);
+  box-shadow: none;
+  color: var(--palette-night, #161516);
+}
+
+.hero__cta.btn.btn-arrow.btn-border:active {
+  transform: none;
+}
+
 .hero__secondary-cta {
   display: inline-flex;
   align-items: center;
@@ -478,6 +550,10 @@ body.hero-scroll-locked {
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: .35rem;
+}
+
+.hero__secondary-cta.underline {
+  text-decoration: none;
 }
 
 .hero__secondary-cta:focus-visible {
@@ -535,6 +611,12 @@ body.hero-scroll-locked {
     gap: 1rem;
 
     margin-bottom: 1.5rem;
+  }
+
+  .hero__actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: .85rem;
   }
 
   .hero__secondary-cta {

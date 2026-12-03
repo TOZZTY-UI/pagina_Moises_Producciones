@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import ctaBackground from '@/assets/cta-background.webp';
 import './CTA.css';
 
 const whatsappUrl =
@@ -6,9 +8,26 @@ const whatsappUrl =
 ---
 
 <section class="conversion-cta" aria-labelledby="conversion-cta-title">
-  <div>
-    <h2 id="conversion-cta-title">¿Ya tienes una fecha?</h2>
-    <p>Cuéntanos qué estás preparando y encontremos la forma de hacerlo inolvidable.</p>
+  <Image
+    class="conversion-cta__image"
+    src={ctaBackground}
+    alt=""
+    aria-hidden="true"
+    sizes="(max-width: 760px) 100vw, 1180px"
+    loading="lazy"
+  />
+  <div class="conversion-cta__overlay" aria-hidden="true"></div>
+  <div class="conversion-cta__content">
+    <div>
+      <h2 id="conversion-cta-title">¿Ya tienes una fecha?</h2>
+      <p>Cuéntanos qué estás preparando y encontremos la forma de hacerlo inolvidable.</p>
+    </div>
+    <a class="btn btn-arrow btn-border conversion-cta__button" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+      <span>Cotizar por WhatsApp
+        <svg viewBox="0 0 36.1 25.8" aria-hidden="true">
+          <path d="M0 12.9h34M22.2 1.1 34 12.9 22.2 24.7" />
+        </svg>
+      </span>
+    </a>
   </div>
-  <a class="conversion-cta__button" href={whatsappUrl} target="_blank" rel="noopener noreferrer">Cotizar por WhatsApp</a>
 </section>

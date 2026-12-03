@@ -1,28 +1,61 @@
 ---
 import './FAQ.css';
+
+const faqs = [
+  {
+    question: '¿Qué servicios musicales ofrecen?',
+    answer: 'Ofrecemos saxofonistas, violinistas, tecladistas, guitarristas, cantantes y agrupaciones musicales para todo tipo de eventos.',
+  },
+  {
+    question: '¿Cómo puedo reservar una fecha?',
+    answer: 'Contáctanos indicando la fecha, ubicación y tipo de evento para consultar disponibilidad.',
+  },
+  {
+    question: '¿Puedo personalizar el repertorio musical?',
+    answer: 'Sí, adaptamos nuestro repertorio al estilo y ambiente de cada celebración.',
+  },
+  {
+    question: '¿Realizan eventos fuera de Santiago?',
+    answer: 'Sí, coordinamos presentaciones en otras regiones de Chile.',
+  },
+  {
+    question: '¿Cuentan con amplificación propia?',
+    answer: 'Ofrecemos soluciones de amplificación profesional según las necesidades del evento.',
+  },
+  {
+    question: '¿Trabajan con empresas y centros comerciales?',
+    answer: 'Sí, desarrollamos experiencias musicales para supermercados, centros comerciales y eventos corporativos.',
+  },
+];
 ---
 
-<section id="faq" class="conversion-section faq-section" aria-labelledby="faq-title" data-stagger-reveal>
-  <div class="conversion-section__intro" data-reveal-item>
-    <h2 id="faq-title">Preguntas frecuentes.</h2>
-    <p>Si tu pregunta no aparece aquí, escríbenos y te respondemos directamente.</p>
-  </div>
-  <div class="faq-list">
-    <details data-reveal-item>
-      <summary>¿Para qué tipo de eventos trabajan?</summary>
-      <p>Trabajamos en bodas, celebraciones familiares, eventos corporativos, recepciones y otros momentos que quieras hacer especiales.</p>
-    </details>
-    <details data-reveal-item>
-      <summary>¿Puedo contratar música y fotografía por separado?</summary>
-      <p>Sí. Podemos conversar sobre un servicio puntual o armar una propuesta combinada según lo que necesites.</p>
-    </details>
-    <details data-reveal-item>
-      <summary>¿Con cuánto tiempo debo reservar?</summary>
-      <p>Mientras antes conversemos, más opciones tendremos para tu fecha. Escríbenos incluso si todavía estás organizando los detalles.</p>
-    </details>
-    <details data-reveal-item>
-      <summary>¿Cómo solicito una cotización?</summary>
-      <p>Envíanos la fecha, el lugar y el tipo de evento por WhatsApp. Te responderemos con los próximos pasos.</p>
-    </details>
+<section id="faq" class="faq" aria-labelledby="faq-title" data-stagger-reveal>
+  <div class="faq__container">
+    <div class="faq__intro" data-reveal-item>
+      <p class="faq__eyebrow">Preguntas frecuentes</p>
+      <h2 id="faq-title">Todo claro antes de tu evento.</h2>
+      <p>Resolvemos las dudas más comunes para que puedas avanzar con confianza.</p>
+      <a href="/contacto" class="btn btn-arrow btn-border faq__button">
+        <span>Haz una consulta
+          <svg viewBox="0 0 36.1 25.8" aria-hidden="true">
+            <path d="M0 12.9h34M22.2 1.1 34 12.9 22.2 24.7" />
+          </svg>
+        </span>
+      </a>
+    </div>
+
+    <div class="faq__accordion">
+      {faqs.map((faq, index) => (
+        <details name="faq" open={index === 0} data-reveal-item>
+          <summary>
+            <span class="faq__icon" aria-hidden="true"></span>
+            <span>{faq.question}</span>
+          </summary>
+          <div class="faq__content">
+            <p>{faq.answer}</p>
+          </div>
+        </details>
+      ))}
+    </div>
   </div>
 </section>

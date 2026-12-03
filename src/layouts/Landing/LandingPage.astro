@@ -35,6 +35,9 @@ const navStyle = [
 ]
   .filter(Boolean)
   .join(";") || undefined;
+
+const siteUrl = Astro.site ?? new URL("https://producciones.saxeventos.cl");
+const canonicalUrl = new URL(Astro.url.pathname, siteUrl);
 ---
 
 <html lang="es" class:list={{ "section-scroll-page": sectionScroll }}>
@@ -43,13 +46,13 @@ const navStyle = [
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={`https://producciones.saxeventos.cl${Astro.url.pathname}`} />
+    <link rel="canonical" href={canonicalUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={`https://producciones.saxeventos.cl${Astro.url.pathname}`} />
+    <meta property="og:url" content={canonicalUrl} />
   </head>
-  <body style={navStyle} data-protected-page>
+  <body style={navStyle}>
 
     {showPreloader && <Preloader />}
     {showMenu && <Menu compact={personPage} />}

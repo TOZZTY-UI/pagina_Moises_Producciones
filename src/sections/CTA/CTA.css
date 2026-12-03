@@ -1,1 +1,66 @@
-/* La composición compartida vive en layouts/Landing/LandingPage.css. */
+.conversion-cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100vw;
+  max-width: none;
+  margin-inline: calc(50% - 50vw);
+  padding-block: 0;
+  min-height: clamp(22rem, 48vw, 42rem);
+  background: #fff;
+}
+
+.conversion-cta__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 2rem;
+  width: min(1180px, calc(100% - clamp(2rem, 8vw, 8rem)));
+  min-height: clamp(22rem, 48vw, 42rem);
+  margin-inline: auto;
+  padding-block: clamp(4rem, 8vw, 8rem);
+}
+
+.conversion-cta__image,
+.conversion-cta__overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.conversion-cta__image {
+  z-index: -2;
+  object-fit: contain;
+  object-position: center;
+}
+
+.conversion-cta__overlay {
+  z-index: -1;
+  background: rgb(255 255 255 / 68%);
+}
+
+.conversion-cta h2,
+.conversion-cta p {
+  color: #161516;
+}
+
+.conversion-cta .btn.btn-arrow.btn-border {
+  border-color: #161516;
+  color: #161516;
+}
+
+.conversion-cta .btn.btn-arrow.btn-border:hover,
+.conversion-cta .btn.btn-arrow.btn-border:focus-visible {
+  background: #161516;
+  color: #fff;
+}
+
+@media (max-width: 760px) {
+  .conversion-cta__content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

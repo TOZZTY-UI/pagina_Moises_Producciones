@@ -338,32 +338,6 @@ html.section-scroll-page body {
   margin-top: 2rem;
 }
 
-.faq-section {
-  display: grid;
-  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
-  gap: clamp(3rem, 10vw, 10rem);
-}
-
-.faq-list details {
-  padding: 1.35rem 1.25rem;
-  margin-bottom: .5rem;
-  background: #211d1f;
-}
-
-.faq-list summary {
-  cursor: pointer;
-  color: var(--palette-white, #f1eef0);
-  font-size: clamp(1.1rem, 1.8vw, 1.45rem);
-  font-weight: 700;
-}
-
-.faq-list p {
-  max-width: 55ch;
-  margin: 1rem 2rem 0 0;
-  color: rgb(241 238 240 / .78);
-  line-height: 1.6;
-}
-
 .conversion-cta {
   display: flex;
   justify-content: space-between;
@@ -395,8 +369,7 @@ html.section-scroll-page body {
 
 .conversion-cta__button:focus-visible,
 .portfolio-heading a:focus-visible,
-.text-link:focus-visible,
-.faq-list summary:focus-visible {
+.text-link:focus-visible {
   outline: 2px solid var(--palette-blue-light, #b38e59);
   outline-offset: 4px;
 }
@@ -404,7 +377,6 @@ html.section-scroll-page body {
 @media (max-width: 760px) {
   .conversion-section__intro,
   .portfolio-heading,
-  .faq-section,
   .proof-section {
     grid-template-columns: 1fr;
   }
@@ -443,12 +415,134 @@ html.section-scroll-page body {
   .portfolio-image img {
     transition: none;
   }
-}
-body[data-protected-page] img,
-body[data-protected-page] a {
-  -webkit-user-drag: none;
+
+  .btn.btn-arrow.btn-border,
+  .btn.btn-arrow.btn-border span,
+  .btn.btn-arrow.btn-border svg,
+  .underline span,
+  .underline svg {
+    transition: none;
+  }
 }
 
-body[data-protected-page] img {
-  user-select: none;
+.btn.btn-arrow.btn-border {
+  position: relative;
+  overflow: hidden;
+  display: inline-block;
+  min-width: 12.5rem;
+  padding: 1rem 1.35rem;
+  border: 2px solid currentColor;
+  border-radius: 0;
+  background: transparent;
+  color: var(--palette-white, #f1eef0);
+  font-size: .9rem;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 300ms ease-out, color 300ms ease-out;
+}
+
+.btn.btn-arrow.btn-border::after {
+  display: none;
+}
+
+.btn.btn-arrow.btn-border:hover {
+  transform: none;
+}
+
+.btn.btn-arrow.btn-border:active {
+  transform: none;
+}
+
+.btn.btn-arrow.btn-border span {
+  position: relative;
+  display: inline-block;
+  transition: transform 300ms ease-out;
+  will-change: transform;
+}
+
+.btn.btn-arrow.btn-border svg {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 1.1rem;
+  height: auto;
+  overflow: visible;
+  opacity: 0;
+  transform: translateY(-50%);
+  transition: right 300ms ease-out, opacity 300ms ease-out;
+}
+
+.btn.btn-arrow.btn-border svg path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+}
+
+.btn.btn-arrow.btn-border:hover,
+.btn.btn-arrow.btn-border:focus-visible {
+  background: currentColor;
+  color: var(--palette-night, #161516);
+}
+
+.btn.btn-arrow.btn-border:hover span,
+.btn.btn-arrow.btn-border:focus-visible span {
+  transform: translate3d(-1rem, 0, 0);
+}
+
+.btn.btn-arrow.btn-border:hover svg,
+.btn.btn-arrow.btn-border:focus-visible svg {
+  right: -2rem;
+  opacity: 1;
+}
+
+.underline {
+  --underline-line: var(--palette-blue-light, #b38e59);
+  --underline-color: var(--palette-white, #f1eef0);
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  color: var(--underline-color);
+  text-decoration: none;
+}
+
+.underline span {
+  background-image: linear-gradient(0deg, var(--underline-line) 0%, var(--underline-line) 100%);
+  background-position: 100% 100%;
+  background-repeat: no-repeat;
+  background-size: var(--underline-background-size, 100%) 1px;
+  font-size: 1rem;
+  line-height: 1.5;
+  transition: background-size 200ms linear;
+}
+
+.underline svg {
+  display: inline;
+  width: 13px;
+  height: 20px;
+  margin-inline-start: .25rem;
+  fill: none;
+  stroke: var(--underline-line);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5px;
+  stroke-dasharray: 7.95 30;
+  stroke-dashoffset: 46;
+  transition: stroke-dashoffset 300ms cubic-bezier(.3, 1.5, .5, 1);
+}
+
+.underline:hover,
+.underline:focus-visible {
+  --underline-background-size: 0%;
+}
+
+.underline:hover svg,
+.underline:focus-visible svg {
+  stroke-dashoffset: 26;
+}
+
+.underline:focus-visible {
+  outline: 2px solid var(--underline-line);
+  outline-offset: 4px;
 }

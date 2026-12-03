@@ -30,13 +30,6 @@ if (carousel && !motionPreference.matches) {
   })
   const updateScrollTrigger = () => ScrollTrigger.update()
   const raf = (time: number) => lenis.raf(time * 1000)
-  const syncHeroScrollLock = () => {
-    const isLocked = document.documentElement.classList.contains('hero-scroll-locked')
-      || document.body.classList.contains('hero-scroll-locked')
-
-    if (isLocked) lenis.stop()
-    else lenis.start()
-  }
   const handleIntroComplete = () => {
     lenis.start()
     ScrollTrigger.refresh()
@@ -51,7 +44,7 @@ if (carousel && !motionPreference.matches) {
   gsap.ticker.lagSmoothing(0)
   hero?.addEventListener('hero:intro-complete', handleIntroComplete)
   motionPreference.addEventListener('change', handleMotionPreferenceChange)
-  syncHeroScrollLock()
+  lenis.start()
 
   lenisCleanup = () => {
     hero?.removeEventListener('hero:intro-complete', handleIntroComplete)

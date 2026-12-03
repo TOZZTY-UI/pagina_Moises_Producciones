@@ -7,18 +7,6 @@ galleries.forEach((gallery) => {
 
   if (!dialog || !dialogImage) return;
 
-  gallery.addEventListener("contextmenu", (event) => {
-    if ((event.target as Element).closest("img")) {
-      event.preventDefault();
-    }
-  });
-
-  gallery.addEventListener("dragstart", (event) => {
-    if ((event.target as Element).closest("img")) {
-      event.preventDefault();
-    }
-  });
-
   triggers.forEach((trigger) => {
     trigger.addEventListener("click", () => {
       dialogImage.src = trigger.dataset.gallerySrc ?? "";

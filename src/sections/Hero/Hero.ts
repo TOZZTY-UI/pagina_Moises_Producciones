@@ -4,16 +4,6 @@ import { playCameraFlash } from './HeroFlash';
 const hero = document.querySelector<HTMLElement>('.hero');
 
 if (hero && !hero.dataset.heroAnimationReady) {
-  const initialHash = window.location.hash;
-  if (initialHash) {
-    window.history.replaceState(
-      window.history.state,
-      '',
-      `${window.location.pathname}${window.location.search}`
-    );
-    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-  }
-
   const sheen = hero.querySelector<HTMLElement>(
     '.hero__sheen'
   );
@@ -47,9 +37,7 @@ if (hero && !hero.dataset.heroAnimationReady) {
     const root = document.documentElement;
     const body = document.body;
     body.classList.add('hero-intro-pending');
-    const cta = hero.querySelector<HTMLAnchorElement>('.hero__cta');
     let introFinished = false;
-    let pendingLink: HTMLAnchorElement | undefined;
 
     const followSection = (link: HTMLAnchorElement) => {
       const target = document.getElementById(link.dataset.section || link.hash.slice(1));
@@ -68,12 +56,11 @@ if (hero && !hero.dataset.heroAnimationReady) {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href]') : null;
       if (!link || (link.target && link.target !== '_self') || link.hasAttribute('download')) return;
-      if (link !== cta && (introFinished || !link.dataset.section)) return;
+      if (!link.dataset.section) return;
       if (link.origin !== location.origin || link.pathname !== location.pathname) return;
 
       event.preventDefault();
-      if (introFinished) followSection(link);
-      else pendingLink = link;
+      followSection(link);
     }, { capture: true });
 
 
@@ -96,32 +83,15 @@ if (hero && !hero.dataset.heroAnimationReady) {
     };
 
     /* ========================================
-       BLOQUEO DEL SCROLL
+       ENTRADA DEL HERO
     ======================================== */
-
-    const setScrollLock = (locked: boolean) => {
-      root.classList.toggle(
-        'hero-scroll-locked',
-        locked
-      );
-
-      body.classList.toggle(
-        'hero-scroll-locked',
-        locked
-      );
-    };
 
     const finishIntro = () => {
       if (introFinished) return;
       introFinished = true;
       body.classList.remove('hero-intro-pending');
       hero.removeAttribute('data-hero-intro');
-      setScrollLock(false);
       hero.dispatchEvent(new Event('hero:intro-complete'));
-      if (pendingLink) {
-        followSection(pendingLink);
-        pendingLink = undefined;
-      }
     };
 
 
@@ -195,8 +165,6 @@ if (hero && !hero.dataset.heroAnimationReady) {
             cameraFlashPlayback.finished.then(afterFlash, afterFlash);
           } else afterFlash();
         };
-
-        setScrollLock(true);
 
         hero.setAttribute('data-hero-intro', '');
 
