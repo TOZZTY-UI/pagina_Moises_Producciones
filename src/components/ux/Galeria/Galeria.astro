@@ -2,7 +2,7 @@
 import { getImage } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import "./Galeria.css";
-import personas from "../../data/personas.json";
+import personas from "@/data/personas.json";
 
 interface Props {
   personSlug: string;
@@ -54,8 +54,8 @@ const optimizedImages = await Promise.all(
     return {
       src: optimized.src,
       alt: image.alt,
-      width: optimized.width,
-      height: optimized.height,
+      width: optimized.attributes.width,
+      height: optimized.attributes.height,
     };
   }),
 );

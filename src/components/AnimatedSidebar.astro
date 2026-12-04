@@ -1,0 +1,196 @@
+---
+import "./AnimatedSidebar.css";
+
+export interface SidebarItem {
+  label: string;
+  href: string;
+  icon?: "home" | "users" | "music" | "gallery" | "book" | "contact" | "whatsapp";
+  active?: boolean;
+  accent?: string;
+  external?: boolean;
+}
+
+export interface Props {
+  items?: SidebarItem[];
+  compact?: boolean;
+}
+
+const defaultItems: SidebarItem[] = [
+  { label: "Inicio", href: "/", icon: "home" },
+  { label: "Nosotros", href: "/#personas", icon: "users" },
+  { label: "Servicios", href: "/#servicios", icon: "music" },
+  { label: "Galería", href: "/#personas", icon: "gallery" },
+  { label: "Repertorio Musical", href: "/#servicios", icon: "book" },
+  { label: "Contacto", href: "/contacto", icon: "contact" },
+  {
+    label: "Cotizar por WhatsApp",
+    href: "/cotizar",
+    icon: "whatsapp",
+    accent: "#00EF93",
+  },
+];
+
+const { items = defaultItems, compact = false } = Astro.props;
+const visibleItems = compact ? items.filter((item) => item.label === "Inicio") : items;
+const sidebarId = "animated-sidebar";
+---
+
+<button
+  class="sidebar-trigger"
+  type="button"
+  aria-label="Abrir menú de navegación"
+  aria-expanded="false"
+  aria-controls={sidebarId}
+  data-sidebar-trigger
+>
+  <span class="sidebar-trigger__lines" aria-hidden="true"><i></i><i></i></span>
+</button>
+
+<button class="sidebar-backdrop" type="button" aria-label="Cerrar menú" data-sidebar-backdrop></button>
+
+<aside
+  id={sidebarId}
+  class="animated-sidebar"
+  aria-label="Navegación principal"
+  aria-hidden="true"
+  inert
+  data-sidebar
+>
+  <div class="animated-sidebar__topline">
+    <a class="animated-sidebar__brand" href="/" data-sidebar-link aria-label="Moisés Producciones, inicio">
+      <span aria-hidden="true">MP</span>
+      <span>Moisés<br />Producciones</span>
+    </a>
+    <button class="sidebar-close" type="button" aria-label="Cerrar menú" data-sidebar-close>
+      <span aria-hidden="true">×</span>
+    </button>
+  </div>
+
+  <nav aria-label="Secciones del sitio">
+    <ul class="animated-sidebar__list">
+      {visibleItems.map((item) => (
+        <li style={item.accent ? `--item-accent:${item.accent}` : undefined}>
+          <a
+            href={item.href}
+            class:list={{ "is-active": item.active }}
+            aria-current={item.active ? "page" : undefined}
+            target={item.external ? "_blank" : undefined}
+            rel={item.external ? "noopener noreferrer" : undefined}
+            data-sidebar-link
+          >
+            <span class="sidebar-link__icon" aria-hidden="true">
+              {item.icon === "home" && <svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z" /></svg>}
+              {item.icon === "users" && <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" /></svg>}
+              {item.icon === "music" && <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-3-3 3 3 0 0 1 3 3Zm12-2a3 3 0 1 1-3-3 3 3 0 0 1 3 3Z" /></svg>}
+              {item.icon === "gallery" && <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="8.5" cy="8.5" r="1.5" /><path d="m21 15-5-5L5 21" /></svg>}
+              {item.icon === "book" && <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5V5a2 2 0 0 1 2-2h14v18H6.5A2.5 2.5 0 0 1 4 19.5Z" /></svg>}
+              {item.icon === "contact" && <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="m3 7 9 6 9-6M7 4l5 4 5-4" /></svg>}
+              {item.icon === "whatsapp" && <svg viewBox="0 0 24 24"><path d="M20.5 3.5A11 11 0 0 0 3.3 17.1L2 22l5-1.3A11 11 0 1 0 20.5 3.5Z" /><path d="M8.5 7.8c.2-.4.5-.4.8-.4h.6c.2 0 .4.1.5.4l.8 1.8c.1.3.1.5-.1.7l-.6.7c.7 1.3 1.7 2.3 3 3l.7-.6c.2-.2.4-.2.7-.1l1.8.8c.3.1.4.3.4.5v.6c0 .3 0 .6-.4.8-.4.2-1.4.4-2.6-.1-1.3-.5-2.4-1.2-3.4-2.2-1-1-1.7-2.1-2.2-3.4-.5-1.2-.3-2.2-.1-2.6Z" /></svg>}
+            </span>
+            <span>{item.label}</span>
+            <span class="sidebar-link__arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+
+  <p class="animated-sidebar__footer">Música, imagen<br />y momentos que quedan.</p>
+</aside>
+
+<script>
+  const sidebar = document.querySelector<HTMLElement>("[data-sidebar]");
+  const trigger = document.querySelector<HTMLButtonElement>("[data-sidebar-trigger]");
+  const closeButton = document.querySelector<HTMLButtonElement>("[data-sidebar-close]");
+  const backdrop = document.querySelector<HTMLButtonElement>("[data-sidebar-backdrop]");
+  const content = document.querySelector<HTMLElement>("[data-sidebar-content]");
+  const links = [...document.querySelectorAll<HTMLAnchorElement>("[data-sidebar-link]")];
+  const focusable = () => [closeButton, ...links].filter((element): element is HTMLElement => Boolean(element));
+  let previousFocus: HTMLElement | null = null;
+
+  if (sidebar && trigger && closeButton && backdrop && content) {
+    const setActiveLink = () => {
+      const currentPath = window.location.pathname.replace(/\/$/, "") || "/";
+      const currentHash = window.location.hash;
+      links.forEach((link) => {
+        const url = new URL(link.href, window.location.origin);
+        const active = url.pathname.replace(/\/$/, "") === currentPath &&
+          (url.hash ? url.hash === currentHash : !currentHash && url.pathname === window.location.pathname);
+        link.classList.toggle("is-active", active);
+        if (active) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+      });
+    };
+
+    const setOpen = (open: boolean) => {
+      document.documentElement.dataset.sidebarOpen = open ? "true" : "false";
+      sidebar.setAttribute("aria-hidden", String(!open));
+      trigger.setAttribute("aria-expanded", String(open));
+      sidebar.toggleAttribute("inert", !open);
+      content.setAttribute("aria-hidden", open ? "true" : "false");
+      content.toggleAttribute("inert", open);
+      backdrop.setAttribute("aria-hidden", String(!open));
+      if (open) {
+        document.body.style.overflow = "hidden";
+        previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : trigger;
+        const firstLink = links.find((link) => link.closest("nav"));
+        requestAnimationFrame(() => (firstLink ?? closeButton).focus({ preventScroll: true }));
+      } else {
+        document.body.style.overflow = "";
+        previousFocus?.focus({ preventScroll: true });
+        previousFocus = null;
+      }
+    };
+
+    const open = () => setOpen(true);
+    const close = () => setOpen(false);
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        close();
+        return;
+      }
+      if (event.key !== "Tab" || document.documentElement.dataset.sidebarOpen !== "true") return;
+      const items = focusable();
+      const first = items[0];
+      const last = items.at(-1);
+      if (!first || !last) return;
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    trigger.addEventListener("click", open);
+    closeButton.addEventListener("click", close);
+    backdrop.addEventListener("click", close);
+    document.addEventListener("keydown", onKeyDown);
+    links.forEach((link) => link.addEventListener("click", close));
+    window.addEventListener("hashchange", setActiveLink);
+    window.addEventListener("popstate", setActiveLink);
+    setActiveLink();
+
+    const sections = [...document.querySelectorAll<HTMLElement>("[id]")].filter((element) =>
+      ["personas", "servicios", "faq", "inicio"].includes(element.id),
+    );
+    if (sections.length && "IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries) => {
+        const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (!visible || window.location.pathname !== "/") return;
+        links.forEach((link) => {
+          const href = new URL(link.href, window.location.origin);
+          if (href.hash === `#${visible.target.id}`) {
+            links.forEach((item) => item.classList.remove("is-active"));
+            link.classList.add("is-active");
+          }
+        });
+      }, { threshold: [0.3, 0.65] });
+      sections.forEach((section) => observer.observe(section));
+    }
+
+    window.addEventListener("pageshow", setActiveLink);
+  }
+</script>

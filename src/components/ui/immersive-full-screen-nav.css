@@ -184,14 +184,25 @@ body:has(.hero[data-hero-intro]) .site-header.immersive-nav {
   display: block;
   overflow-x: hidden;
   overflow-y: auto;
-  clip-path: polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%);
-  background: var(--person-nav-bg, #8e1a23);
+  background: transparent;
   color: var(--person-nav-color, #f1eef0);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
   overscroll-behavior: contain;
-  will-change: clip-path;
+  --reveal-scale: 0;
+  will-change: opacity;
+}
+
+.immersive-nav__overlay::before {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--person-nav-bg, #8e1a23);
+  content: "";
+  transform: scaleY(var(--reveal-scale));
+  transform-origin: 50% 100%;
+  will-change: transform;
 }
 
 .immersive-nav__overlay[data-open="true"] {
@@ -199,6 +210,8 @@ body:has(.hero[data-hero-intro]) .site-header.immersive-nav {
 }
 
 .immersive-nav__panel {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-rows: auto 1fr auto;
   gap: clamp(2rem, 5vw, 5rem);
@@ -304,6 +317,7 @@ body:has(.hero[data-hero-intro]) .site-header.immersive-nav {
   overflow: hidden;
   margin: 0;
   background: #6d171e;
+  contain: layout paint;
 }
 
 .immersive-nav__images figure:nth-child(2) {
@@ -460,6 +474,11 @@ body:has(.hero[data-hero-intro]) .site-header.immersive-nav {
   .immersive-nav__link-arrow,
   .immersive-nav__images img {
     transition: none;
+  }
+
+  .immersive-nav__overlay::before {
+    transform: none;
+    will-change: auto;
   }
 }
 

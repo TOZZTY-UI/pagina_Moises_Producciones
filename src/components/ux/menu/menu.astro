@@ -1,59 +1,165 @@
-
 ---
-import { navigation } from '../../../lib/navigation';
-import { ResponsiveNavbar } from './navigation-menu';
+import "./menu.css";
 
-interface NavItem {
-  name: string;
+export interface NavigationItem {
+  label: string;
   href: string;
-  sectionId?: string;
+  external?: boolean;
 }
 
 export interface Props {
-  items?: NavItem[];
+  items?: NavigationItem[];
   compact?: boolean;
 }
 
-const {
-  compact = false,
-  items = navigation.map(({ label, href, sectionId }) => ({ name: label, href, sectionId })),
-} = Astro.props;
+const defaultItems: NavigationItem[] = [
+  { label: "Inicio", href: "/" },
+  { label: "Personas", href: "/#personas" },
+  { label: "Servicios", href: "/#servicios" },
+  { label: "FAQ", href: "/#faq" },
+  { label: "Contacto", href: "/contacto" },
+  { label: "Cotizar", href: "/cotizar" },
+];
 
-const menuItems = compact
-  ? [{ name: "Inicio", href: "/" }]
-  : [
-      ...items,
-      ...(items.some((item) => item.href === "/contacto")
-        ? []
-        : [{ name: "Contacto", href: "/contacto" }]),
-    ];
+const { compact = false, items = defaultItems } = Astro.props;
+const visibleItems = compact ? items.filter((item) => item.label === "Inicio") : items;
+const normalizePathname = (pathname: string) => pathname.length > 1 ? pathname.replace(/\/+$/, "") || "/" : pathname;
+const getAriaCurrent = (href: string, currentUrl: URL, external = false) => {
+  if (external) return undefined;
 
-const visibleItems = compact
-  ? menuItems.filter((item) => !item.sectionId)
-  : menuItems;
+  try {
+    const targetUrl = new URL(href, currentUrl);
+    if (targetUrl.origin !== currentUrl.origin) return undefined;
 
-const menuImageModules = import.meta.glob(
-  [
-    "../../../assets/MoisesLarenas/images/20241207_214512.jpg",
-    "../../../assets/DGviolinista/images/IMG_3955.webp",
-    "../../../assets/Manudelrey/images/DSC08858.webp",
-    "../../../assets/FelipeMontupil/images/Matrimonios · Portafolio de Fotografía Montupil Horizontal/9.webp",
-  ],
-  {
-    eager: true,
-    query: "?url",
-    import: "default",
-  },
-) as Record<string, string>;
+    const samePath = normalizePathname(targetUrl.pathname) === normalizePathname(currentUrl.pathname);
+    if (!samePath) return undefined;
 
-const menuImages = [
-  ...Object.values(menuImageModules),
-].filter((image): image is string => Boolean(image));
+    return targetUrl.hash ? (targetUrl.hash === currentUrl.hash ? "location" : undefined) : "page";
+  } catch {
+    return undefined;
+  }
+};
 ---
 
-<ResponsiveNavbar
-  client:load
-  items={visibleItems}
-  compact={compact}
-  images={menuImages}
-/>
+<header class="transparent-navbar" data-navbar data-navbar-state="top">
+  <div class="transparent-navbar__inner">
+    <a class="transparent-navbar__brand" href="/" aria-label="Moisés Producciones, inicio">
+      <span aria-hidden="true">MP</span>
+      <span>Moisés Producciones</span>
+    </a>
+
+    <nav class="transparent-navbar__desktop" aria-label="Navegación principal">
+      <ul>
+        {visibleItems.map((item) => (
+          <li>
+            <a href={item.href} target={item.external ? "_blank" : undefined} rel={item.external ? "noopener noreferrer" : undefined} aria-current={getAriaCurrent(item.href, Astro.url, item.external)} data-navbar-link data-navbar-external={item.external ? "true" : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <button
+      class="transparent-navbar__toggle"
+      type="button"
+      aria-expanded="false"
+      aria-label="Abrir navegación"
+      aria-controls="mobile-navigation"
+      data-navbar-toggle
+    >
+      <span class="sr-only">Abrir navegación</span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <nav id="mobile-navigation" class="transparent-navbar__mobile" aria-label="Navegación móvil" data-navbar-mobile hidden>
+    <ul>
+      {visibleItems.map((item) => (
+        <li>
+          <a href={item.href} target={item.external ? "_blank" : undefined} rel={item.external ? "noopener noreferrer" : undefined} aria-current={getAriaCurrent(item.href, Astro.url, item.external)} data-navbar-link data-navbar-external={item.external ? "true" : undefined}>
+            {item.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const navbar = document.querySelector<HTMLElement>("[data-navbar]");
+  const toggle = document.querySelector<HTMLButtonElement>("[data-navbar-toggle]");
+  const mobileMenu = document.querySelector<HTMLElement>("[data-navbar-mobile]");
+  const mobileLinks = [...document.querySelectorAll<HTMLAnchorElement>("[data-navbar-mobile] [data-navbar-link]")];
+  const navigationLinks = [...document.querySelectorAll<HTMLAnchorElement>("[data-navbar-link]")];
+
+  if (navbar && toggle && mobileMenu) {
+    let frame = 0;
+    const toggleLabel = toggle.querySelector<HTMLElement>(".sr-only");
+    const normalizePathname = (pathname: string) => pathname.length > 1 ? pathname.replace(/\/+$/, "") || "/" : pathname;
+    const getAriaCurrent = (href: string, currentUrl: URL, external: boolean) => {
+      if (external) return undefined;
+
+      try {
+        const targetUrl = new URL(href, currentUrl);
+        if (targetUrl.origin !== currentUrl.origin) return undefined;
+
+        const samePath = normalizePathname(targetUrl.pathname) === normalizePathname(currentUrl.pathname);
+        if (!samePath) return undefined;
+
+        return targetUrl.hash ? (targetUrl.hash === currentUrl.hash ? "location" : undefined) : "page";
+      } catch {
+        return undefined;
+      }
+    };
+    const updateActiveLinks = () => {
+      const currentUrl = new URL(window.location.href);
+      navigationLinks.forEach((link) => {
+        const ariaCurrent = getAriaCurrent(link.href, currentUrl, link.dataset.navbarExternal === "true");
+        if (ariaCurrent) {
+          link.setAttribute("aria-current", ariaCurrent);
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    };
+    const updateScrollState = () => {
+      frame = 0;
+      navbar.dataset.navbarState = window.scrollY > 24 ? "scrolled" : "top";
+    };
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(updateScrollState);
+    };
+    const setMenuState = (open: boolean) => {
+      const label = open ? "Cerrar navegación" : "Abrir navegación";
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", label);
+      if (toggleLabel) toggleLabel.textContent = label;
+      mobileMenu.hidden = !open;
+      navbar.dataset.navbarOpen = String(open);
+    };
+    const closeMenu = () => {
+      setMenuState(false);
+    };
+    const openMenu = () => {
+      setMenuState(true);
+    };
+
+    toggle.addEventListener("click", () => {
+      toggle.getAttribute("aria-expanded") === "true" ? closeMenu() : openMenu();
+    });
+    mobileLinks.forEach((link) => link.addEventListener("click", closeMenu));
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+        closeMenu();
+        toggle.focus();
+      }
+    });
+    window.addEventListener("hashchange", updateActiveLinks);
+    window.addEventListener("popstate", updateActiveLinks);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    updateActiveLinks();
+    updateScrollState();
+  }
+</script>

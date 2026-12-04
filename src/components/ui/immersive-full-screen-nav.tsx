@@ -16,13 +16,7 @@ const FOCUSABLE_SELECTOR = [
   '[tabindex]:not([tabindex="-1"])',
 ].join(",");
 
-const CLIPS = {
-  bottom: {
-    closedInitial: "polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%)",
-    open: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)",
-    closedFinal: "polygon(0% 0%, 100% 0%, 100% 0%, 0% 0%)",
-  },
-} as const;
+const FALLBACK_IMAGE_DEFER_MS = 120;
 
 const isVisible = (element?: HTMLElement | null) => {
   if (!element || element.hidden) return false;
@@ -209,6 +203,7 @@ export default function ImmersiveFullscreenNav({
   const [isHidden, setIsHidden] = React.useState(false);
   const [isInPersonas, setIsInPersonas] = React.useState(false);
   const [menuImages, setMenuImages] = React.useState(() => images.slice(0, 4));
+  const [areImagesReady, setAreImagesReady] = React.useState(false);
 
   const rootRef = React.useRef<HTMLElement>(null);
   const overlayRef = React.useRef<HTMLElement>(null);
@@ -218,6 +213,7 @@ export default function ImmersiveFullscreenNav({
   const isOpenRef = React.useRef(false);
   const isClosingRef = React.useRef(false);
   const isAnimatingRef = React.useRef(false);
+  const imagesReadyRef = React.useRef(false);
   const linkRefs = React.useRef<Array<HTMLAnchorElement | null>>([]);
   const imageRefs = React.useRef<Array<HTMLElement | null>>([]);
   const socialRefs = React.useRef<Array<HTMLAnchorElement | null>>([]);
@@ -242,6 +238,48 @@ export default function ImmersiveFullscreenNav({
   const randomizeMenuImages = React.useCallback(() => {
     setMenuImages(shuffle(images).slice(0, 4));
   }, [images]);
+
+  // Keep the image slots in the layout from the first render, but defer
+  // creating the image decoding work until the opening interaction has had a
+  // frame and a short post-frame delay to render.
+  React.useEffect(() => {
+    if (!isOpen || imagesReadyRef.current) return;
+
+    let idleId: number | undefined;
+    let frameId: number | undefined;
+    let timeoutId: number | undefined;
+    let cancelled = false;
+    const revealImages = () => {
+      if (cancelled || !isOpenRef.current || isClosingRef.current) return;
+      imagesReadyRef.current = true;
+      setAreImagesReady(true);
+    };
+    const win = window as Window & {
+      requestIdleCallback?: (
+        callback: () => void,
+        options?: { timeout: number },
+      ) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+
+    if (win.requestIdleCallback) {
+      idleId = win.requestIdleCallback(revealImages, { timeout: 800 });
+    } else {
+      frameId = window.requestAnimationFrame(() => {
+        timeoutId = window.setTimeout(
+          revealImages,
+          FALLBACK_IMAGE_DEFER_MS,
+        );
+      });
+    }
+
+    return () => {
+      cancelled = true;
+      if (idleId !== undefined) win.cancelIdleCallback?.(idleId);
+      if (frameId !== undefined) window.cancelAnimationFrame(frameId);
+      if (timeoutId !== undefined) window.clearTimeout(timeoutId);
+    };
+  }, [isOpen]);
 
   React.useEffect(() => {
     randomizeMenuImages();
@@ -357,7 +395,6 @@ export default function ImmersiveFullscreenNav({
 
   const finishClose = () => {
     const overlay = overlayRef.current;
-    const { closedFinal } = CLIPS.bottom;
 
     unlockPageScroll();
     isAnimatingRef.current = false;
@@ -370,7 +407,7 @@ export default function ImmersiveFullscreenNav({
     if (overlay) {
       gsap.set(overlay, {
         autoAlpha: 0,
-        clipPath: closedFinal,
+        "--reveal-scale": 0,
       });
     }
   };
@@ -385,7 +422,6 @@ export default function ImmersiveFullscreenNav({
       return;
     }
 
-    const { closedFinal } = CLIPS.bottom;
     const reducedMotion = prefersReducedMotion();
 
     timelineRef.current?.kill();
@@ -414,7 +450,7 @@ export default function ImmersiveFullscreenNav({
       .to(
         overlay,
         {
-          clipPath: closedFinal,
+          "--reveal-scale": 0,
           duration: 0.7,
           ease: "power3.inOut",
         },
@@ -429,7 +465,6 @@ export default function ImmersiveFullscreenNav({
     const panel = panelRef.current;
     if (!overlay || !panel) return;
 
-    const { closedInitial, open } = CLIPS.bottom;
     const reducedMotion = prefersReducedMotion();
     const linkElements = linkRefs.current.filter(
       (element): element is HTMLAnchorElement => Boolean(element),
@@ -452,15 +487,16 @@ export default function ImmersiveFullscreenNav({
 
     gsap.set(overlay, {
       autoAlpha: 1,
-      clipPath: closedInitial,
+      "--reveal-scale": 0,
     });
     gsap.set(panel, {
-      opacity: 1,
+      opacity: 0,
       scale: 1,
     });
 
     if (reducedMotion) {
-      gsap.set(overlay, { clipPath: open });
+      gsap.set(overlay, { "--reveal-scale": 1 });
+      gsap.set(panel, { opacity: 1 });
       gsap.set(linkElements, { y: 0, autoAlpha: 1 });
       gsap.set(imageElements, { y: 0, scale: 1, autoAlpha: 1 });
       gsap.set(socialElements, { y: 0, autoAlpha: 1 });
@@ -486,12 +522,13 @@ export default function ImmersiveFullscreenNav({
     timeline.to(
       overlay,
       {
-        clipPath: open,
+        "--reveal-scale": 1,
         duration: 0.95,
         ease: "power4.inOut",
       },
       0,
     );
+    timeline.to(panel, { opacity: 1, duration: 0.35 }, 0.18);
     timeline.to(
       linkElements,
       {
@@ -813,16 +850,25 @@ export default function ImmersiveFullscreenNav({
               ))}
             </ul>
 
-             {isOpen && menuImages.length > 0 && (
+             {menuImages.length > 0 && (
                <div className="immersive-nav__images" aria-hidden="true">
-                 {menuImages.map((image, index) => (
+                  {menuImages.map((image, index) => (
                    <figure
                      key={`${image}-${index}`}
                     ref={(element) => {
                       imageRefs.current[index] = element;
                     }}
                   >
-                     <img src={image} alt="" loading="lazy" decoding="async" width="320" height="480" />
+                     {areImagesReady && (
+                       <img
+                         src={image}
+                         alt=""
+                         loading="lazy"
+                         decoding="async"
+                         width="320"
+                         height="480"
+                       />
+                     )}
                   </figure>
                 ))}
               </div>

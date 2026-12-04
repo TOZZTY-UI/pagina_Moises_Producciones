@@ -6,16 +6,16 @@
     "sectionId": "inicio"
   },
   {
-    "slug": "personas",
-    "label": "Personas",
-    "href": "/#personas",
-    "sectionId": "personas"
-  },
-  {
     "slug": "servicios",
     "label": "Servicios",
     "href": "/#servicios",
     "sectionId": "servicios"
+  },
+  {
+    "slug": "personas",
+    "label": "Personas",
+    "href": "/#personas",
+    "sectionId": "personas"
   },
   {
     "slug": "faq",

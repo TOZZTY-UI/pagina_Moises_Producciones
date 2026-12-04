@@ -1,9 +1,9 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import LandingPage from '../../layouts/Landing/LandingPage.astro';
-import personas from '../../data/personas.json';
-import Blob from '../../components/ux/blob/blob.astro';
-import Galeria from '../../sections/Galeria/Galeria.astro';
+import personas from '@/data/personas.json';
+import Blob from '@/components/ux/blob/blob.astro';
+import Galeria from '@/components/ux/Galeria/Galeria.astro';
 import './index.css';
 
 const profileImages = import.meta.glob('../../assets/**/*.{webp,jpg,jpeg,png}', {

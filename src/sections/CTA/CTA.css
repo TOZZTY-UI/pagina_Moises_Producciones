@@ -59,6 +59,10 @@
 }
 
 @media (max-width: 760px) {
+  .conversion-cta__image {
+    object-position: center bottom;
+  }
+
   .conversion-cta__content {
     flex-direction: column;
     align-items: flex-start;

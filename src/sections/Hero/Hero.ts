@@ -24,6 +24,10 @@ if (hero && !hero.dataset.heroAnimationReady) {
     '.hero__title-wrap'
   );
 
+  const navbar = document.querySelector<HTMLElement>(
+    '.transparent-navbar'
+  );
+
   const footer = hero.querySelector<HTMLElement>(
     '.hero__footer'
   );
@@ -111,7 +115,7 @@ if (hero && !hero.dataset.heroAnimationReady) {
           clearProps: 'transform,opacity',
         });
 
-        gsap.set([title, footer], {
+        gsap.set([title, footer, navbar].filter(Boolean), {
           opacity: 1,
           clearProps: 'filter,transform',
         });
@@ -185,6 +189,15 @@ if (hero && !hero.dataset.heroAnimationReady) {
           filter: 'blur(8px)',
         });
 
+        if (navbar) {
+          // autoAlpha also prevents focus/pointer interaction while the
+          // entrance is pending; the no-JS state remains visible by default.
+          gsap.set(navbar, {
+            autoAlpha: 0,
+            y: -12,
+          });
+        }
+
         gsap.set(footer, {
           opacity: 0,
           y: 14,
@@ -211,7 +224,7 @@ if (hero && !hero.dataset.heroAnimationReady) {
               clearProps: 'transform',
             });
 
-            gsap.set([title, footer], {
+            gsap.set([title, footer, navbar].filter(Boolean), {
               clearProps: 'filter,transform',
             });
 
@@ -293,6 +306,20 @@ if (hero && !hero.dataset.heroAnimationReady) {
             config.titleStart
           )
 
+          /* ========================================
+             NAVBAR SINCRONIZADA CON EL TÍTULO
+          ======================================== */
+
+          .to(
+            navbar || [],
+            {
+              autoAlpha: 1,
+              y: 0,
+              duration: config.titleDuration,
+            },
+            config.titleStart
+          )
+
 
           /* ========================================
              APARICIÓN DEL FOOTER
@@ -335,6 +362,12 @@ if (hero && !hero.dataset.heroAnimationReady) {
             window.clearTimeout(ambientFlashTimer);
           }
           timeline.kill();
+          if (navbar) {
+            gsap.set(navbar, {
+              autoAlpha: 1,
+              clearProps: 'transform',
+            });
+          }
           finishIntro();
         };
 

@@ -149,14 +149,24 @@ if (carousel && stage && intro && track && slides.length > 1) {
         onUpdate: () => pull(badges, -1),
       })
       .to(intro, { autoAlpha: 0, duration: 0.5 }, coverDuration)
-      // The gallery is fully gone before the individual pass starts. Reset
-      // every slide's transform as well as its visibility so no old slot
-      // position leaks into the next phase.
+    // Everything before this point is the shared group view. Keep its
+    // accessibility state in sync when the scrubbed timeline is reversed.
+    const individualStart = sequence.duration()
+    // The gallery is fully gone before the individual pass starts. Reset
+    // every slide's transform as well as its visibility so no old slot
+    // position leaks into the next phase.
+    sequence
       .set(slides, { x: 0, y: 0, scale: 1, autoAlpha: 0 })
       .set(details, { x: 0, autoAlpha: 0 })
       .set(track, { x: 0, scale: 1, attr: { 'data-view': 'individual' } })
 
     const exitDuration = 0.35
+    const ranges: Array<{
+      index: number
+      start: number
+      detailEnd: number
+      end: number
+    }> = []
     slides.forEach((slide, index) => {
       // Layout stays in one row. Move the whole badge (pins, canvas and card)
       // relative to its slot, so a change of person never cuts the cord.
@@ -170,7 +180,7 @@ if (carousel && stage && intro && track && slides.length > 1) {
       const offRight = () => focus() + (stage.clientWidth + slide.offsetWidth) / 2
       const badge = badges[index]
       const detail = details[index]
-      const showFront = () => { badge?.dispatchEvent(new Event('lanyard:show-front')) }
+      const start = sequence.duration()
       const showDetail = () => {
         detail?.setAttribute('aria-hidden', 'false')
         if (detail) detail.inert = false
@@ -197,7 +207,6 @@ if (carousel && stage && intro && track && slides.length > 1) {
           ease: 'power2.out',
           immediateRender: false,
           onStart: () => {
-            showFront()
             syncActiveSlides(index)
             showDetail()
           },
@@ -215,7 +224,6 @@ if (carousel && stage && intro && track && slides.length > 1) {
           autoAlpha: 0,
           duration: exitDuration,
           ease: 'power2.in',
-          onComplete: showFront,
           onUpdate: () => pull([badge], 1),
         }, '+=0.5')
         .to(detail, {
@@ -225,7 +233,64 @@ if (carousel && stage && intro && track && slides.length > 1) {
           ease: 'power2.in',
           onComplete: hideDetail,
         }, '<')
+      const end = sequence.duration()
+      ranges.push({ index, start, detailEnd: end - exitDuration, end })
     })
+
+    let lastTimelineIndex = -2
+    let lastTimelineView: 'group' | 'individual' | undefined
+    const syncSequenceState = () => {
+      const time = sequence.time()
+      // The `set` at `individualStart` can be rendered before the timeline
+      // update callback. Use time as the source of truth so a reverse scrub
+      // cannot keep a stale individual view below the group boundary; only
+      // trust the rendered attribute at the exact boundary.
+      const individualView =
+        time > individualStart ||
+        (time === individualStart && track.dataset.view === 'individual')
+      if (!individualView) {
+        // A scrub can skip the individual exit callbacks. Reconcile every
+        // badge when returning to the group view, but not on every update
+        // frame, so a card cannot remain showing its back in the gallery.
+        if (lastTimelineView !== 'group') {
+          badges.forEach((badge) => {
+            badge?.dispatchEvent(new Event('lanyard:show-front'))
+          })
+        }
+        syncActiveSlides()
+        details.forEach((detail) => {
+          detail.setAttribute('aria-hidden', 'true')
+          detail.inert = true
+        })
+        lastTimelineIndex = -1
+        lastTimelineView = 'group'
+        return
+      }
+
+      lastTimelineView = 'individual'
+      const range = ranges.find(({ start, end }) => time >= start && time <= end)
+      // At the view switch there is no tween progress yet, but the first
+      // individual card is the only valid focus target. This fallback also
+      // covers a scrub that lands just before the first segment.
+      const index = range?.index ?? (time <= (ranges[0]?.start ?? individualStart) ? 0 : -1)
+      syncActiveSlides(index < 0 ? -1 : index)
+      details.forEach((detail, detailIndex) => {
+        const visible = range?.index === detailIndex && time <= range.detailEnd
+        detail.setAttribute('aria-hidden', String(!visible))
+        detail.inert = !visible
+      })
+
+      // The face is reconciled only when entering a new effective range.
+      // This deliberately avoids show-front on every tween callback (or on
+      // enter/exit callbacks), preventing unnecessary state churn during scrub.
+      if (index >= 0 && index !== lastTimelineIndex) {
+        badges[index]?.dispatchEvent(new Event('lanyard:show-front'))
+      }
+      lastTimelineIndex = index
+    }
+    sequence.eventCallback('onUpdate', syncSequenceState)
+    sequence.eventCallback('onReverseComplete', syncSequenceState)
+    syncSequenceState()
 
     // One timeline unit is one viewport of scrolling. Release the sticky stage
     // during the last exit so the next section arrives with the last card.
