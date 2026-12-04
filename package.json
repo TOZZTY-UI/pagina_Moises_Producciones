@@ -26,5 +26,10 @@
     "sharp-cli": "^6.1.0",
     "tailwindcss": "^4.3.3",
     "tempus": "^1.0.0"
+  },
+  "overrides": {
+    "glob": "14.0.6",
+    "minimatch": "11.0.10",
+    "sharp": "0.35.6"
   }
 }

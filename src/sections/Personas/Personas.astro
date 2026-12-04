@@ -150,6 +150,20 @@ const profileHref = (slug: string) => `/${encodeURIComponent(slug)}`;
         </article>
       ))}
     </div>
+
+    <div class="personas-accessible-list">
+      {personas.map((person) => (
+        <article class="personas-accessible-profile">
+          <p class="personas-detail-kicker">{person.title}</p>
+          <h3>{person.name}</h3>
+          <p class="personas-detail-role">{person.role}</p>
+          <p class="personas-detail-description">{person.description}</p>
+          <a class="personas-detail-link" href={profileHref(person.slug)}>
+            Ver perfil <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+      ))}
+    </div>
   </div>
 
   <p class="personas-status" role="status" aria-live="polite"></p>

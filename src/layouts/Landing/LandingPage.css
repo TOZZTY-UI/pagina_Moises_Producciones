@@ -103,10 +103,6 @@ html.section-scroll-page body {
   text-decoration: none;
 }
 
-::-webkit-scrollbar {
-  width: 0px;
-}
-
 .landing-cta span {
   color: var(--dorado);
   font-size: 1.1rem;

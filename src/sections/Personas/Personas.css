@@ -171,6 +171,7 @@
 .personas-controls,
 .personas-grid,
 .personas-details,
+.personas-accessible-list,
 .personas-status {
   position: relative;
   z-index: 1;
@@ -450,6 +451,10 @@
   }
 }
 
+.personas-accessible-list {
+  display: none;
+}
+
 /*
  * The desktop story is also the compact story. The stage stays pinned while
  * the page scrolls through the team pass and the individual profiles; only
@@ -592,6 +597,41 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .personas-grid,
+  .personas-controls,
+  .personas-details {
+    display: none !important;
+  }
+
+  .personas-accessible-list {
+    display: grid;
+    gap: 2rem;
+    padding: clamp(7rem, 12vw, 10rem) max(1.25rem, 6vw) 5rem;
+  }
+
+  .personas-accessible-profile {
+    max-width: 42rem;
+    color: var(--palette-white, #f1eef0);
+  }
+
+  .personas-accessible-profile + .personas-accessible-profile {
+    padding-top: 2rem;
+    border-top: 1px solid rgb(241 238 240 / .2);
+  }
+
+  .personas-accessible-profile h3 {
+    margin: 0;
+    color: var(--palette-white, #f1eef0);
+    font-size: clamp(2rem, 7vw, 4rem);
+    line-height: .95;
+    letter-spacing: -.05em;
+  }
+
+  .personas-accessible-profile .personas-detail-role,
+  .personas-accessible-profile .personas-detail-description {
+    margin-block-start: .75rem;
+  }
+
   .personas-interaction-hint,
   .personas-scroll-hint::before,
   .personas-scroll-hint .chevrondown,

@@ -4,6 +4,8 @@ dist/
 .astro/
 .taste-skill/
 .impeccable
+.opencode/agents
+opencode.json
 
 # dependencies
 node_modules/

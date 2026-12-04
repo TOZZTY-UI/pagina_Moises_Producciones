@@ -54,6 +54,8 @@ const optimizedImages = await Promise.all(
     return {
       src: optimized.src,
       alt: image.alt,
+      width: optimized.width,
+      height: optimized.height,
     };
   }),
 );
@@ -80,7 +82,14 @@ const optimizedImages = await Promise.all(
         data-gallery-alt={image.alt}
         aria-label={`Ampliar fotografía ${index + 1}`}
       >
-        <img src={image.src} alt={image.alt} loading={index < 6 ? "eager" : "lazy"} decoding="async" />
+        <img
+          src={image.src}
+          alt={image.alt}
+          width={image.width}
+          height={image.height}
+          loading="lazy"
+          decoding="async"
+        />
         <span class="photo-gallery__watermark" aria-hidden="true">Moisés Producciones</span>
       </button>
     ))}

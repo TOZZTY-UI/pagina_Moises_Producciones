@@ -1,2 +1,48 @@
 ---
+import LandingPage from "../../layouts/Landing/LandingPage.astro";
+import "./index.css";
+
+const whatsappUrl =
+  "https://wa.me/56949251898?text=Hola%20SaxEventos%2C%20quiero%20conversar%20sobre%20mi%20evento.";
 ---
+
+<LandingPage
+  title="Contacto | SaxEventos Producciones"
+  description="Habla con SaxEventos Producciones para planificar música en vivo y fotografía para tu próximo evento."
+  showPreloader={false}
+>
+  <main class="contact-page">
+    <section class="contact-page__hero" aria-labelledby="contact-page-title">
+      <a class="contact-page__back" href="/">← Volver al inicio</a>
+      <div class="contact-page__content">
+        <p class="contact-page__label">Contacto</p>
+        <h1 id="contact-page-title">Hablemos de tu próximo evento.</h1>
+        <p>
+          Cuéntanos la fecha, el lugar y la experiencia que imaginas. Te responderemos
+          directamente por WhatsApp para orientarte con una propuesta a medida.
+        </p>
+        <a
+          class="contact-page__button"
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Escribir por WhatsApp
+        </a>
+      </div>
+    </section>
+
+    <section class="contact-page__details" aria-labelledby="contact-details-title">
+      <div>
+        <h2 id="contact-details-title">Para comenzar</h2>
+        <p>Estos datos nos ayudan a entender lo que estás preparando.</p>
+      </div>
+      <ul>
+        <li>Fecha o rango de fechas</li>
+        <li>Ciudad y lugar</li>
+        <li>Tipo de celebración</li>
+        <li>Servicio que te interesa</li>
+      </ul>
+    </section>
+  </main>
+</LandingPage>
