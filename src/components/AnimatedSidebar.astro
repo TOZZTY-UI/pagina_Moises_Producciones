@@ -105,7 +105,10 @@ const sidebarId = "animated-sidebar";
   const backdrop = document.querySelector<HTMLButtonElement>("[data-sidebar-backdrop]");
   const content = document.querySelector<HTMLElement>("[data-sidebar-content]");
   const links = [...document.querySelectorAll<HTMLAnchorElement>("[data-sidebar-link]")];
-  const focusable = () => [closeButton, ...links].filter((element): element is HTMLElement => Boolean(element));
+  const focusable = () =>
+    [closeButton, ...links].filter(
+      (element): element is HTMLButtonElement | HTMLAnchorElement => Boolean(element),
+    );
   let previousFocus: HTMLElement | null = null;
 
   if (sidebar && trigger && closeButton && backdrop && content) {
