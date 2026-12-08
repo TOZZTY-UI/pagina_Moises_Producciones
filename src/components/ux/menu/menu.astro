@@ -1,9 +1,11 @@
 ---
 import "./menu.css";
+import { navigation } from "../../../lib/navigation";
 
 export interface NavigationItem {
   label: string;
   href: string;
+  sectionId?: string;
   external?: boolean;
 }
 
@@ -13,10 +15,7 @@ export interface Props {
 }
 
 const defaultItems: NavigationItem[] = [
-  { label: "Inicio", href: "/" },
-  { label: "Personas", href: "/#personas" },
-  { label: "Servicios", href: "/#servicios" },
-  { label: "FAQ", href: "/#faq" },
+  ...navigation,
   { label: "Contacto", href: "/contacto" },
   { label: "Cotizar", href: "/cotizar" },
 ];
@@ -44,7 +43,7 @@ const getAriaCurrent = (href: string, currentUrl: URL, external = false) => {
 <header class="transparent-navbar" data-navbar data-navbar-state="top">
   <div class="transparent-navbar__inner">
     <a class="transparent-navbar__brand" href="/" aria-label="SaxEventos Producciones, inicio">
-      <span aria-hidden="true">SE</span>
+      <img src="/icons/logo.webp" width="36" height="36" alt="" aria-hidden="true" />
       <span>SaxEventos Producciones</span>
     </a>
 
@@ -52,7 +51,7 @@ const getAriaCurrent = (href: string, currentUrl: URL, external = false) => {
       <ul>
         {visibleItems.map((item) => (
           <li>
-            <a href={item.href} target={item.external ? "_blank" : undefined} rel={item.external ? "noopener noreferrer" : undefined} aria-current={getAriaCurrent(item.href, Astro.url, item.external)} data-navbar-link data-navbar-external={item.external ? "true" : undefined}>
+            <a href={item.href} target={item.external ? "_blank" : undefined} rel={item.external ? "noopener noreferrer" : undefined} aria-current={getAriaCurrent(item.href, Astro.url, item.external)} data-navbar-link data-section={item.sectionId} data-navbar-external={item.external ? "true" : undefined}>
               {item.label}
             </a>
           </li>
@@ -78,7 +77,7 @@ const getAriaCurrent = (href: string, currentUrl: URL, external = false) => {
     <ul>
       {visibleItems.map((item) => (
         <li>
-          <a href={item.href} target={item.external ? "_blank" : undefined} rel={item.external ? "noopener noreferrer" : undefined} aria-current={getAriaCurrent(item.href, Astro.url, item.external)} data-navbar-link data-navbar-external={item.external ? "true" : undefined}>
+            <a href={item.href} target={item.external ? "_blank" : undefined} rel={item.external ? "noopener noreferrer" : undefined} aria-current={getAriaCurrent(item.href, Astro.url, item.external)} data-navbar-link data-section={item.sectionId} data-navbar-external={item.external ? "true" : undefined}>
             {item.label}
           </a>
         </li>
@@ -124,6 +123,122 @@ const getAriaCurrent = (href: string, currentUrl: URL, external = false) => {
         }
       });
     };
+    const setActiveSection = (sectionId: string | null) => {
+      navigationLinks.forEach((link) => {
+        let target: URL;
+        try {
+          target = new URL(link.href, window.location.href);
+        } catch {
+          return;
+        }
+        const isActiveSection = target.origin === window.location.origin
+          && normalizePathname(target.pathname) === normalizePathname(window.location.pathname)
+          && target.hash === (sectionId ? `#${sectionId}` : "");
+
+        if (isActiveSection && sectionId) {
+          link.setAttribute("aria-current", "location");
+        } else if (normalizePathname(window.location.pathname) === "/" && target.hash) {
+          link.removeAttribute("aria-current");
+        }
+      });
+    };
+    // The section list comes from navigation.sectionId, rendered on each link,
+    // rather than being maintained as a second list in this component.
+    const landingSectionIds = [...new Set(
+      navigationLinks.map((link) => link.dataset.section).filter((id): id is string => Boolean(id)),
+    )];
+    const landingSections = landingSectionIds
+      .map((id) => document.getElementById(id))
+      .filter((section): section is HTMLElement => section instanceof HTMLElement);
+    const marker = () => ({
+      top: window.innerHeight * 0.42,
+      bottom: window.innerHeight * 0.58,
+      center: window.innerHeight * 0.5,
+    });
+    let pendingSectionId: string | null = null;
+    let pendingTimeout = 0;
+    let pendingCheckFrame = 0;
+    const supportsScrollEnd = "onscrollend" in window;
+    const sectionIsAtMarker = (section: HTMLElement) => {
+      const bounds = section.getBoundingClientRect();
+      const viewportMarker = marker();
+      return bounds.top <= viewportMarker.center && bounds.bottom >= viewportMarker.center;
+    };
+    const clearPendingSection = () => {
+      pendingSectionId = null;
+      window.clearTimeout(pendingTimeout);
+      window.cancelAnimationFrame(pendingCheckFrame);
+      pendingCheckFrame = 0;
+    };
+    const watchPendingSection = () => {
+      window.cancelAnimationFrame(pendingCheckFrame);
+      const checkPosition = () => {
+        pendingCheckFrame = 0;
+        if (!pendingSectionId) return;
+        const pendingSection = landingSections.find((section) => section.id === pendingSectionId);
+        if (pendingSection && sectionIsAtMarker(pendingSection)) {
+          setActiveSection(pendingSection.id);
+          clearPendingSection();
+          return;
+        }
+        pendingCheckFrame = window.requestAnimationFrame(checkPosition);
+      };
+      pendingCheckFrame = window.requestAnimationFrame(checkPosition);
+    };
+    const protectPendingSection = (sectionId: string) => {
+      pendingSectionId = sectionId;
+      window.clearTimeout(pendingTimeout);
+      // scrollend is the normal completion signal. This long fallback is only
+      // for browsers that do not implement it, never the primary completion path.
+      if (!supportsScrollEnd) {
+        pendingTimeout = window.setTimeout(clearPendingSection, 10000);
+      }
+      watchPendingSection();
+    };
+    const syncLandingSection = () => {
+      if (normalizePathname(window.location.pathname) !== "/" || !landingSections.length) return;
+      const hash = window.location.hash;
+      if (!hash) {
+        clearPendingSection();
+        return;
+      }
+      const sectionId = hash.slice(1);
+      if (landingSections.some((section) => section.id === sectionId)) {
+        protectPendingSection(sectionId);
+      } else {
+        clearPendingSection();
+      }
+      setActiveSection(sectionId);
+    };
+    const sectionObserver = normalizePathname(window.location.pathname) === "/" && landingSections.length
+      ? new IntersectionObserver(() => {
+        if (pendingSectionId) {
+          const pendingSection = landingSections.find((section) => section.id === pendingSectionId);
+          if (!pendingSection || !sectionIsAtMarker(pendingSection)) return;
+          setActiveSection(pendingSection.id);
+          clearPendingSection();
+          return;
+        }
+
+        const viewportMarker = marker();
+        const candidates = landingSections
+          .map((section, order) => {
+            const bounds = section.getBoundingClientRect();
+            const intersectsMarker = bounds.top <= viewportMarker.bottom
+              && bounds.bottom >= viewportMarker.top;
+            return {
+              section,
+              order,
+              distance: Math.abs((bounds.top + bounds.bottom) / 2 - viewportMarker.center),
+              intersectsMarker,
+            };
+          })
+          .filter((candidate) => candidate.intersectsMarker)
+          .sort((a, b) => a.distance - b.distance || a.order - b.order);
+        const visibleSection = candidates[0]?.section;
+        if (visibleSection) setActiveSection(visibleSection.id);
+      }, { rootMargin: "-42% 0px -42% 0px", threshold: [0, 0.25, 0.5, 1] })
+      : null;
     const updateScrollState = () => {
       frame = 0;
       navbar.dataset.navbarState = window.scrollY > 24 ? "scrolled" : "top";
@@ -145,6 +260,50 @@ const getAriaCurrent = (href: string, currentUrl: URL, external = false) => {
     const openMenu = () => {
       setMenuState(true);
     };
+    const navigateToLandingSection = (sectionId: string) => {
+      const section = landingSections.find((candidate) => candidate.id === sectionId);
+      if (!section) return;
+
+      protectPendingSection(sectionId);
+      const nextUrl = `${window.location.pathname}${window.location.search}#${sectionId}`;
+      window.history.pushState({}, "", nextUrl);
+      setActiveSection(sectionId);
+      section.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        block: "start",
+      });
+    };
+    const restoreLandingLocation = () => {
+      if (normalizePathname(window.location.pathname) !== "/" || !window.location.hash) {
+        clearPendingSection();
+        return;
+      }
+      const sectionId = window.location.hash.slice(1);
+      const section = landingSections.find((candidate) => candidate.id === sectionId);
+      if (!section) {
+        clearPendingSection();
+        return;
+      }
+      protectPendingSection(sectionId);
+      setActiveSection(sectionId);
+      section.scrollIntoView({ behavior: "auto", block: "start" });
+    };
+    const onNavigationClick = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.currentTarget as HTMLAnchorElement;
+      const sectionId = link.dataset.section;
+      if (!sectionId || normalizePathname(window.location.pathname) !== "/" || link.dataset.navbarExternal === "true") return;
+      let target: URL;
+      try {
+        target = new URL(link.href, window.location.href);
+      } catch {
+        return;
+      }
+      if (target.origin !== window.location.origin || normalizePathname(target.pathname) !== "/") return;
+      event.preventDefault();
+      closeMenu();
+      navigateToLandingSection(sectionId);
+    };
 
     toggle.addEventListener("click", () => {
       toggle.getAttribute("aria-expanded") === "true" ? closeMenu() : openMenu();
@@ -157,9 +316,27 @@ const getAriaCurrent = (href: string, currentUrl: URL, external = false) => {
       }
     });
     window.addEventListener("hashchange", updateActiveLinks);
-    window.addEventListener("popstate", updateActiveLinks);
+    window.addEventListener("hashchange", syncLandingSection);
+    window.addEventListener("popstate", () => {
+      updateActiveLinks();
+      restoreLandingLocation();
+    });
     window.addEventListener("scroll", onScroll, { passive: true });
+    navigationLinks.forEach((link) => link.addEventListener("click", onNavigationClick));
+    window.addEventListener("scrollend", () => {
+      if (!pendingSectionId) return;
+      const pendingSection = landingSections.find((section) => section.id === pendingSectionId);
+      if (pendingSection && sectionIsAtMarker(pendingSection)) {
+        setActiveSection(pendingSection.id);
+      }
+      // scrollend is authoritative: if the intended target did not reach the
+      // marker (for example, the user interrupted the gesture), let scrollspy
+      // resume instead of leaving an animation frame watcher alive.
+      clearPendingSection();
+    });
+    landingSections.forEach((section) => sectionObserver?.observe(section));
     updateActiveLinks();
+    syncLandingSection();
     updateScrollState();
   }
 </script>

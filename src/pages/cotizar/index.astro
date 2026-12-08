@@ -1,3 +1,4 @@
+
 ---
 import LandingPage from '../../layouts/Landing/LandingPage.astro';
 import './index.css';
@@ -14,27 +15,70 @@ const whatsappUrl =
   personPage
 >
   <main class="quote-page">
-    <section class="quote-page__hero" aria-labelledby="quote-page-title">
-      <a class="underline hero__secondary-cta quote-page__back" href="/">
-        <svg viewBox="0 0 13 20" aria-hidden="true">
-          <polyline points="12.5 19.5 10 19.5 0.5 10 10 0.5" />
-        </svg>
-        <span>Volver al inicio</span>
-      </a>
+
+    <section
+      class="quote-page__hero"
+      aria-labelledby="quote-page-title"
+    >
+
+      <header class="quote-page__header">
+        <a
+          class="underline hero__secondary-cta quote-page__back"
+          href="/"
+        >
+          <svg viewBox="0 0 13 20" aria-hidden="true">
+            <polyline points="12.5 19.5 10 19.5 0.5 10 10 0.5" />
+          </svg>
+
+          <span>Volver al inicio</span>
+        </a>
+      </header>
+
       <div class="quote-page__content">
-        <p class="quote-page__label">Cotización</p>
-        <h1 id="quote-page-title">Hablemos de la celebración que estás preparando.</h1>
-        <p>Para recomendarte la mejor propuesta, escríbenos con la fecha, el lugar y el tipo de evento.</p>
-        <a class="quote-page__button" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+
+        <p class="quote-page__label">
+          Cotización
+        </p>
+
+        <h1 id="quote-page-title">
+          <span>Hablemos de la</span>
+          <span>celebración que</span>
+          <span>estás preparando.</span>
+        </h1>
+
+        <p class="quote-page__description">
+          Para recomendarte la mejor propuesta, escríbenos
+          con la fecha, el lugar y el tipo de evento.
+        </p>
+
+        <a
+          class="quote-page__button"
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           Solicitar cotización por WhatsApp
         </a>
+
       </div>
+
     </section>
-    <section class="quote-page__details" aria-labelledby="quote-details-title">
+
+    <section
+      class="quote-page__details"
+      aria-labelledby="quote-details-title"
+    >
+
       <div>
-        <h2 id="quote-details-title">Qué incluir en tu mensaje</h2>
-        <p>Con estos datos podremos responderte de forma más precisa.</p>
+        <h2 id="quote-details-title">
+          Qué incluir en tu mensaje
+        </h2>
+
+        <p>
+          Con estos datos podremos responderte de forma más precisa.
+        </p>
       </div>
+
       <ul>
         <li>Fecha o rango de fechas</li>
         <li>Ciudad y lugar del evento</li>
@@ -42,6 +86,8 @@ const whatsappUrl =
         <li>Servicio que te interesa</li>
         <li>Horario aproximado</li>
       </ul>
+
     </section>
+
   </main>
 </LandingPage>

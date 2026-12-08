@@ -37,15 +37,12 @@
   text-decoration: none;
 }
 
-.transparent-navbar__brand > span:first-child {
-  display: grid;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
-  border: 1px solid currentColor;
-  border-radius: 50%;
-  font-size: .62rem;
-  letter-spacing: .04em;
+.transparent-navbar__brand > img {
+  display: block;
+  flex: 0 0 2.25rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  object-fit: contain;
 }
 
 .transparent-navbar__desktop ul,
@@ -70,6 +67,15 @@
 .transparent-navbar__desktop a:hover,
 .transparent-navbar__mobile a:hover {
   color: var(--dorado, #b38e59);
+}
+
+.transparent-navbar__desktop a[aria-current],
+.transparent-navbar__mobile a[aria-current] {
+  color: var(--dorado, #b38e59);
+  font-weight: 750;
+  text-decoration: underline;
+  text-decoration-thickness: .1em;
+  text-underline-offset: .35em;
 }
 
 .transparent-navbar__desktop a:focus-visible,
@@ -123,6 +129,11 @@
   border: 0;
 }
 
+/* Keep fragment targets visible below the fixed navigation. */
+:where(#inicio, #servicios, #proceso, #faq, #personas) {
+  scroll-margin-top: 5.5rem;
+}
+
 @media (max-width: 760px) {
   .transparent-navbar__inner {
     width: calc(100% - 2rem);
@@ -150,6 +161,10 @@
     display: block;
     padding: .65rem 0;
     font-size: 1rem;
+  }
+
+  :where(#inicio, #servicios, #proceso, #faq, #personas) {
+    scroll-margin-top: 4.75rem;
   }
 }
 

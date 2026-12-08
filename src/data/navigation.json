@@ -2,7 +2,7 @@
   {
     "slug": "",
     "label": "Inicio",
-    "href": "/",
+    "href": "/#inicio",
     "sectionId": "inicio"
   },
   {
@@ -12,15 +12,21 @@
     "sectionId": "servicios"
   },
   {
-    "slug": "personas",
-    "label": "Personas",
-    "href": "/#personas",
-    "sectionId": "personas"
+    "slug": "proceso",
+    "label": "Proceso",
+    "href": "/#proceso",
+    "sectionId": "proceso"
   },
   {
     "slug": "faq",
     "label": "FAQ",
     "href": "/#faq",
     "sectionId": "faq"
+  },
+  {
+    "slug": "personas",
+    "label": "Personas",
+    "href": "/#personas",
+    "sectionId": "personas"
   }
 ]
