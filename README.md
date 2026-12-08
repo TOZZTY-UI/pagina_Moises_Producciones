@@ -1,43 +1,54 @@
-# Astro Starter Kit: Minimal
+# SaxEventos Producciones
 
-```sh
-npm create astro@latest -- --template minimal
-```
+Sitio web estático de **SaxEventos Producciones**, construido con Astro para presentar servicios de música en vivo y fotografía, perfiles de artistas y vías de contacto/cotización. La URL configurada en producción es <https://producciones.saxeventos.cl>.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Composición
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
+Astro genera HTML estático a partir de páginas `.astro`. React se usa para componentes interactivos; Tailwind se integra mediante el plugin de Vite. La experiencia del sitio usa GSAP, Lenis y Tempus. También se usan `@astrojs/sitemap`, `sharp-cli` y `lucide-react`.
 
 ```text
 /
-├── public/
+├── public/                 # Archivos servidos directamente (robots.txt, iconos)
+├── scripts/                # Utilidades de mantenimiento, incluida optimización de imágenes
 ├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+│   ├── assets/             # Imágenes y vídeos procesados por Astro/Vite
+│   ├── components/         # Componentes Astro, React y UX/UI reutilizables
+│   ├── data/               # JSON de navegación, SEO, servicios, redes y personas
+│   ├── layouts/Landing/    # Layout común de las páginas
+│   ├── sections/           # Secciones de la portada: Hero, Servicios, Proceso,
+│   │                        # FAQ, Personas y CTA
+│   ├── pages/              # Rutas Astro
+│   └── scripts/            # Comportamiento de páginas, incluido person-page.ts
+├── astro.config.mjs        # Astro, Vite, sitemap, sitio y redirects
+├── tsconfig.json           # Configuración strict y alias @/*
+└── dist/                   # Salida generada; no es código fuente
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Rutas
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+- `/`: portada de una página, compuesta por las secciones Hero, Servicios, Proceso, FAQ, Personas y CTA.
+- `/contacto/`: información de contacto con enlace a WhatsApp.
+- `/cotizar/`: solicitud de cotización con enlace a WhatsApp.
+- `/:slug/`: páginas de perfil generadas estáticamente desde `src/data/personas.json`; sus galerías consumen los assets asociados a cada persona.
 
-Any static assets, like images, can be placed in the `public/` directory.
+`astro.config.mjs` declara `site`, mantiene la salida `static`, genera el sitemap y configura redirects SEO desde rutas históricas `/personas/...` hacia los slugs públicos.
 
-## 🧞 Commands
+El alias `@` está disponible tanto en TypeScript como en Vite y resuelve a `src` (por ejemplo, `@/data/personas.json`).
 
-All commands are run from the root of the project, from a terminal:
+## Requisitos y comandos
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+Se requiere Node.js `>=22.23.4`. El gestor es npm y el lockfile es `package-lock.json`. Ejecutar los comandos desde la raíz:
 
-## 👀 Want to learn more?
+```sh
+npm install
+npm run "dev local"       # Servidor local
+npm run "dev host"        # Servidor accesible desde la red
+npm run build             # Genera el sitio estático en dist/
+npm run preview           # Sirve localmente la compilación de dist/
+npm run optimize:images   # Ejecuta scripts/optimize-images.mjs
+npm run astro -- check    # Comprobación de Astro/TypeScript
+```
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+No existen scripts dedicados de `test`, `lint` ni `typecheck` en `package.json`. `dist/` se regenera con `npm run build` y no debe editarse manualmente.
+
+Para el servidor en segundo plano, las sesiones de desarrollo deben usar `astro dev --background`; su estado y logs se gestionan con `astro dev status` y `astro dev logs`, y se detiene con `astro dev stop`. Consulta `AGENTS.md` para estas reglas operativas.
