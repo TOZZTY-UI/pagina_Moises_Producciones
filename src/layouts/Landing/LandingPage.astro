@@ -2,6 +2,7 @@
 import Preloader from "../../components/ux/Preloader/Preloader.astro";
 import Footer from "../../components/ux/Footer/Footer.astro";
 import Menu from "../../components/ux/menu/menu.astro";
+import seo from "../../data/seo.json";
 import "./LandingPage.css";
 
 interface Props {
@@ -14,10 +15,15 @@ interface Props {
   navColor?: string;
   navMuted?: string;
   navBackground?: string;
+  person?: {
+    name: string;
+    role: string;
+    description: string;
+  };
 }
 
 const {
-  title = "Moisés Producciones",
+  title = "SaxEventos Producciones",
   description = "Música en vivo y fotografía para bodas, celebraciones y eventos corporativos.",
   showPreloader = true,
   showMenu = true,
@@ -26,6 +32,7 @@ const {
   navColor,
   navMuted,
   navBackground,
+  person,
 } = Astro.props;
 
 const navStyle = [
@@ -36,8 +43,64 @@ const navStyle = [
   .filter(Boolean)
   .join(";") || undefined;
 
-const siteUrl = Astro.site ?? new URL("https://producciones.saxeventos.cl");
+const siteUrl = Astro.site ?? new URL(seo.siteUrl);
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl);
+const logoUrl = new URL(seo.logo, siteUrl).href;
+const siteId = `${siteUrl.href.replace(/\/$/, "")}/#organization`;
+const websiteId = `${siteUrl.href.replace(/\/$/, "")}/#website`;
+const pageSchema = {
+  "@type": "WebPage",
+  "@id": `${canonicalUrl.href}#webpage`,
+  url: canonicalUrl.href,
+  name: title,
+  description,
+  isPartOf: { "@id": websiteId },
+  ...(person ? { mainEntity: { "@id": `${canonicalUrl.href}#person` } } : {}),
+};
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": websiteId,
+      url: siteUrl.href,
+      name: seo.siteName,
+      alternateName: seo.alternateName,
+      description: seo.description,
+      inLanguage: seo.language,
+      publisher: { "@id": siteId },
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": siteId,
+      name: seo.siteName,
+      alternateName: seo.alternateName,
+      url: siteUrl.href,
+      description: seo.description,
+      logo: logoUrl,
+      telephone: seo.telephone,
+      areaServed: seo.areaServed,
+      inLanguage: seo.language,
+    },
+    pageSchema,
+    ...(person
+      ? [
+          {
+            "@type": "Person",
+            "@id": `${canonicalUrl.href}#person`,
+            name: person.name,
+            jobTitle: person.role,
+            description: person.description,
+            url: canonicalUrl.href,
+          },
+        ]
+      : []),
+  ],
+};
+const serializedStructuredData = JSON.stringify(structuredData)
+  .replace(/</g, "\\u003c")
+  .replace(/>/g, "\\u003e")
+  .replace(/&/g, "\\u0026");
 ---
 
 <html lang="es" class:list={{ "section-scroll-page": sectionScroll }}>
@@ -46,14 +109,22 @@ const canonicalUrl = new URL(Astro.url.pathname, siteUrl);
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="robots" content="index, follow" />
     <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:site_name" content={seo.siteName} />
+    <meta property="og:locale" content={seo.language.replace("-", "_")} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalUrl} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={logoUrl} />
+    <meta property="og:image:alt" content={`Logo de ${seo.siteName}`} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={logoUrl} />
+    <meta name="twitter:image:alt" content={`Logo de ${seo.siteName}`} />
+    <script type="application/ld+json" set:html={serializedStructuredData}></script>
   </head>
   <body style={navStyle}>
 

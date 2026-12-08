@@ -26,11 +26,16 @@ const { persona } = Astro.props;
 ---
 
 <LandingPage
-  title={`${persona.name} | Moisés Producciones`}
+  title={`${persona.name} | SaxEventos Producciones`}
   description={`${persona.description} Conoce su perfil y revisa momentos reales de su trabajo.`}
   showPreloader={false}
   showMenu={false}
   personPage
+  person={{
+    name: persona.name,
+    role: persona.role,
+    description: persona.description,
+  }}
   navColor={persona.foreground}
   navMuted={persona.mutedForeground}
   navBackground={persona.background}
