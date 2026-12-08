@@ -43,31 +43,6 @@ if (hero && !hero.dataset.heroAnimationReady) {
     body.classList.add('hero-intro-pending');
     let introFinished = false;
 
-    const followSection = (link: HTMLAnchorElement) => {
-      const target = document.getElementById(link.dataset.section || link.hash.slice(1));
-      if (!target) return;
-
-      if (location.hash !== link.hash) {
-        history.pushState(history.state, '', location.pathname + location.search + link.hash);
-      }
-      target.scrollIntoView({
-        behavior: 'auto',
-        block: 'start',
-      });
-    };
-
-    document.addEventListener('click', (event) => {
-      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href]') : null;
-      if (!link || (link.target && link.target !== '_self') || link.hasAttribute('download')) return;
-      if (!link.dataset.section) return;
-      if (link.origin !== location.origin || link.pathname !== location.pathname) return;
-
-      event.preventDefault();
-      followSection(link);
-    }, { capture: true });
-
-
     /* ========================================
        CONFIGURACIÓN DE LA ANIMACIÓN
     ======================================== */

@@ -158,13 +158,19 @@ const getAriaCurrent = (href: string, currentUrl: URL, external = false) => {
     let pendingSectionId: string | null = null;
     let pendingTimeout = 0;
     let pendingCheckFrame = 0;
-    const supportsScrollEnd = "onscrollend" in window;
+    let pendingGeneration = 0;
     const sectionIsAtMarker = (section: HTMLElement) => {
       const bounds = section.getBoundingClientRect();
       const viewportMarker = marker();
       return bounds.top <= viewportMarker.center && bounds.bottom >= viewportMarker.center;
     };
+    const sectionIsAtDestination = (section: HTMLElement) => {
+      const bounds = section.getBoundingClientRect();
+      const scrollMarginTop = Number.parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
+      return Math.abs(bounds.top - scrollMarginTop) <= 4;
+    };
     const clearPendingSection = () => {
+      pendingGeneration += 1;
       pendingSectionId = null;
       window.clearTimeout(pendingTimeout);
       window.cancelAnimationFrame(pendingCheckFrame);
@@ -172,11 +178,12 @@ const getAriaCurrent = (href: string, currentUrl: URL, external = false) => {
     };
     const watchPendingSection = () => {
       window.cancelAnimationFrame(pendingCheckFrame);
+      const generation = pendingGeneration;
       const checkPosition = () => {
         pendingCheckFrame = 0;
-        if (!pendingSectionId) return;
+        if (!pendingSectionId || generation !== pendingGeneration) return;
         const pendingSection = landingSections.find((section) => section.id === pendingSectionId);
-        if (pendingSection && sectionIsAtMarker(pendingSection)) {
+        if (pendingSection && sectionIsAtDestination(pendingSection)) {
           setActiveSection(pendingSection.id);
           clearPendingSection();
           return;
@@ -186,13 +193,13 @@ const getAriaCurrent = (href: string, currentUrl: URL, external = false) => {
       pendingCheckFrame = window.requestAnimationFrame(checkPosition);
     };
     const protectPendingSection = (sectionId: string) => {
+      pendingGeneration += 1;
       pendingSectionId = sectionId;
       window.clearTimeout(pendingTimeout);
-      // scrollend is the normal completion signal. This long fallback is only
-      // for browsers that do not implement it, never the primary completion path.
-      if (!supportsScrollEnd) {
-        pendingTimeout = window.setTimeout(clearPendingSection, 10000);
-      }
+      // A scrollend event cannot be associated with a navigation generation.
+      // Keep a finite watchdog so an interrupted scroll cannot leave the RAF
+      // watcher running forever.
+      pendingTimeout = window.setTimeout(clearPendingSection, 10000);
       watchPendingSection();
     };
     const syncLandingSection = () => {
@@ -214,7 +221,7 @@ const getAriaCurrent = (href: string, currentUrl: URL, external = false) => {
       ? new IntersectionObserver(() => {
         if (pendingSectionId) {
           const pendingSection = landingSections.find((section) => section.id === pendingSectionId);
-          if (!pendingSection || !sectionIsAtMarker(pendingSection)) return;
+          if (!pendingSection || !sectionIsAtDestination(pendingSection)) return;
           setActiveSection(pendingSection.id);
           clearPendingSection();
           return;
@@ -326,13 +333,14 @@ const getAriaCurrent = (href: string, currentUrl: URL, external = false) => {
     window.addEventListener("scrollend", () => {
       if (!pendingSectionId) return;
       const pendingSection = landingSections.find((section) => section.id === pendingSectionId);
-      if (pendingSection && sectionIsAtMarker(pendingSection)) {
+      if (pendingSection && sectionIsAtDestination(pendingSection)) {
         setActiveSection(pendingSection.id);
+        clearPendingSection();
+        return;
       }
-      // scrollend is authoritative: if the intended target did not reach the
-      // marker (for example, the user interrupted the gesture), let scrollspy
-      // resume instead of leaving an animation frame watcher alive.
-      clearPendingSection();
+      // Do not clear a pending target when it is not at the marker. This event
+      // may belong to a superseded smooth scroll; the RAF watcher or watchdog
+      // will resolve the current generation safely.
     });
     landingSections.forEach((section) => sectionObserver?.observe(section));
     updateActiveLinks();
