@@ -10,10 +10,16 @@ const whatsappUrl =
   title="Contacto | SaxEventos Producciones"
   description="Habla con SaxEventos Producciones para planificar música en vivo y fotografía para tu próximo evento."
   showPreloader={false}
+  showMenu={false}
 >
   <main class="contact-page">
     <section class="contact-page__hero" aria-labelledby="contact-page-title">
-      <a class="contact-page__back" href="/">← Volver al inicio</a>
+      <a class="underline hero__secondary-cta contact-page__back" href="/">
+        <svg viewBox="0 0 13 20" aria-hidden="true">
+          <polyline points="12.5 19.5 10 19.5 0.5 10 10 0.5" />
+        </svg>
+        <span>Volver al inicio</span>
+      </a>
       <div class="contact-page__content">
         <p class="contact-page__label">Contacto</p>
         <h1 id="contact-page-title">Hablemos de tu próximo evento.</h1>

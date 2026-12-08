@@ -10,11 +10,17 @@ const whatsappUrl =
   title="Cotiza tu evento | SaxEventos Producciones"
   description="Solicita una propuesta de música en vivo y fotografía para bodas, celebraciones y eventos corporativos."
   showPreloader={false}
+  showMenu={false}
   personPage
 >
   <main class="quote-page">
     <section class="quote-page__hero" aria-labelledby="quote-page-title">
-      <a class="quote-page__back" href="/">← Volver al inicio</a>
+      <a class="underline hero__secondary-cta quote-page__back" href="/">
+        <svg viewBox="0 0 13 20" aria-hidden="true">
+          <polyline points="12.5 19.5 10 19.5 0.5 10 10 0.5" />
+        </svg>
+        <span>Volver al inicio</span>
+      </a>
       <div class="quote-page__content">
         <p class="quote-page__label">Cotización</p>
         <h1 id="quote-page-title">Hablemos de la celebración que estás preparando.</h1>
