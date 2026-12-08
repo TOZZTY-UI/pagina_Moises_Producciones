@@ -282,45 +282,25 @@
   text-wrap: pretty;
 }
 
-.personas-detail-link {
+.hero__secondary-cta {
   position: relative;
   z-index: 1000;
   display: inline-flex;
   align-items: center;
-  gap: .6rem;
   min-height: 44px;
   margin-top: 1.7rem;
-  padding: .72rem 1.05rem;
-  border: 1px solid var(--palette-blue-light, #b38e59);
-  border-radius: 999px;
-  color: var(--palette-blue-light, #b38e59);
-  font-size: .78rem;
-  font-weight: 800;
-  letter-spacing: .08em;
-  line-height: 1.2;
-  text-decoration: none;
-  text-transform: uppercase;
+  color: var(--palette-white, #b38e59);
+  font-size: .9rem;
+  font-weight: 700;
   pointer-events: auto;
-  transition: background-color .2s ease, color .2s ease, transform .2s ease;
 }
 
-.personas-detail-link span {
-  font-size: 1.1rem;
-  line-height: 1;
+.hero__secondary-cta.underline {
+  text-decoration: none;
 }
 
-.personas-detail-link:hover,
-.personas-detail-link:focus-visible {
-  background: var(--palette-blue-light, #b38e59);
-  color: var(--palette-night, #161516);
-}
-
-.personas-detail-link:hover {
-  transform: translateY(-2px);
-}
-
-.personas-detail-link:focus-visible {
-  outline: 2px solid var(--palette-white, #f1eef0);
+.hero__secondary-cta:focus-visible {
+  outline: 2px solid var(--palette-blue-light, #b38e59);
   outline-offset: 4px;
 }
 
@@ -572,7 +552,7 @@
     line-height: 1.4;
   }
 
-  .personas-carousel.has-personas-sequence .personas-detail-link {
+  .personas-carousel.has-personas-sequence .hero__secondary-cta {
     margin-block-start: 1rem;
   }
 }
@@ -635,7 +615,7 @@
   .personas-interaction-hint,
   .personas-scroll-hint::before,
   .personas-scroll-hint .chevrondown,
-  .personas-detail-link {
+  .hero__secondary-cta {
     animation: none;
     transition: none;
   }

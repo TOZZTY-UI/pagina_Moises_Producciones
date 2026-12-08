@@ -144,8 +144,11 @@ const profileHref = (slug: string) => `/${encodeURIComponent(slug)}`;
           <h3>{person.name}</h3>
           <p class="personas-detail-role">{person.role}</p>
           <p class="personas-detail-description">{person.description}</p>
-          <a class="personas-detail-link" href={profileHref(person.slug)}>
-            Ver perfil <span aria-hidden="true">↗</span>
+          <a class="underline hero__secondary-cta" href={profileHref(person.slug)}>
+            <span>Ver perfil</span>
+            <svg viewBox="0 0 13 20" aria-hidden="true">
+              <polyline points="0.5 19.5 3 19.5 12.5 10 3 0.5" />
+            </svg>
           </a>
         </article>
       ))}
@@ -158,8 +161,11 @@ const profileHref = (slug: string) => `/${encodeURIComponent(slug)}`;
           <h3>{person.name}</h3>
           <p class="personas-detail-role">{person.role}</p>
           <p class="personas-detail-description">{person.description}</p>
-          <a class="personas-detail-link" href={profileHref(person.slug)}>
-            Ver perfil <span aria-hidden="true">↗</span>
+          <a class="underline hero__secondary-cta" href={profileHref(person.slug)}>
+            <span>Ver perfil</span>
+            <svg viewBox="0 0 13 20" aria-hidden="true">
+              <polyline points="0.5 19.5 3 19.5 12.5 10 3 0.5" />
+            </svg>
           </a>
         </article>
       ))}
