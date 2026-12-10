@@ -14,6 +14,7 @@ const folders: Record<string, string> = {
   "felipe-montupil": "FelipeMontupil",
   dgviolinista: "DGviolinista",
   manudelrey: "Manudelrey",
+  enfocafotografias: "CamilaPintoEscobedo",
 };
 const person = personas.find((item) => item.slug === personSlug);
 const folder = folders[personSlug];
@@ -25,7 +26,7 @@ const excludedImages = new Set(
     .map(normalizeAssetPath),
 );
 
-const imageModules = import.meta.glob("../../assets/**/*.{webp,jpg,jpeg,png}", {
+const imageModules = import.meta.glob("../../../assets/**/*.{webp,jpg,jpeg,png}", {
   eager: true,
   import: "default",
 }) as Record<string, ImageMetadata>;

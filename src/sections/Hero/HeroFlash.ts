@@ -1,7 +1,9 @@
-// Centro del panel blanco del flash, medido en píxeles sobre cada foto original.
-const flashPoint = { x: 564 / 1672, y: 149 / 941 };
-const mobileFlashPoint = { x: 318 / 941, y: 447 / 1672 };
-const tabletFlashPoint = { x: 603 / 1586, y: 140 / 992 };
+// Centro del difusor blanco del flash externo, medido sobre cada foto original.
+const flashPoints = {
+  desktop: { x: 507 / 1672, y: 171 / 941 },
+  tablet: { x: 612 / 1586, y: 180 / 992 },
+  mobile: { x: 275 / 941, y: 510 / 1672 },
+} as const;
 
 export function playCameraFlash(
   flash: HTMLElement,
@@ -14,10 +16,10 @@ export function playCameraFlash(
   const photo = image.getBoundingClientRect();
   // <picture> usa una composición distinta en móvil, tablet y escritorio.
   const point = window.matchMedia('(max-width: 600px)').matches
-    ? mobileFlashPoint
+    ? flashPoints.mobile
     : window.matchMedia('(max-width: 1100px)').matches
-      ? tabletFlashPoint
-      : flashPoint;
+      ? flashPoints.tablet
+      : flashPoints.desktop;
   const [positionX, positionY] = getComputedStyle(image).objectPosition
     .split(/\s+/)
     .map((percent) => Number.parseFloat(percent) / 100);

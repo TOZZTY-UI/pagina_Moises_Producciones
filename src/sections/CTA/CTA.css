@@ -7,7 +7,7 @@
   margin-inline: calc(50% - 50vw);
   padding-block: 0;
   min-height: clamp(22rem, 48vw, 42rem);
-  background: #fff;
+  background: #F6F5F7;
 }
 
 .conversion-cta__content {
@@ -39,7 +39,7 @@
 
 .conversion-cta__overlay {
   z-index: -1;
-  background: rgb(255 255 255 / 68%);
+  background: rgb(246 245 247 / 68%);
 }
 
 .conversion-cta h2,

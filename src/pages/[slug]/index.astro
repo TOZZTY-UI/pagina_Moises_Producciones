@@ -1,20 +1,22 @@
 ---
-import type { GetStaticPaths } from 'astro';
-import LandingPage from '../../layouts/Landing/LandingPage.astro';
-import personas from '@/data/personas.json';
-import Blob from '@/components/ux/blob/blob.astro';
-import Galeria from '@/components/ux/Galeria/Galeria.astro';
-import './index.css';
+import type { GetStaticPaths } from "astro";
+import LandingPage from "../../layouts/Landing/LandingPage.astro";
+import personas from "@/data/personas.json";
+import Blob from "@/components/ux/blob/blob.astro";
+import Galeria from "@/components/ux/Galeria/Galeria.astro";
+import "./index.css";
 
-const profileImages = import.meta.glob('../../assets/**/*.{webp,jpg,jpeg,png}', {
-  eager: true,
-  query: '?url',
-  import: 'default',
-}) as Record<string, string>;
+const profileImages = import.meta.glob(
+  "../../assets/**/*.{webp,jpg,jpeg,png}",
+  {
+    eager: true,
+    query: "?url",
+    import: "default",
+  },
+) as Record<string, string>;
 
-const resolveProfileImage = (path?: string) => (
-  path ? profileImages[path] : undefined
-);
+const resolveProfileImage = (path?: string) =>
+  path ? profileImages[path] : undefined;
 
 export const getStaticPaths = (() =>
   personas.map((persona) => ({
@@ -40,16 +42,21 @@ const { persona } = Astro.props;
   navMuted={persona.mutedForeground}
   navBackground={persona.background}
 >
-    <a class="person-page__back" href="/" aria-label="Volver a SaxEventos Producciones">
-      <span aria-hidden="true">←</span>
-      Volver atrás
+  <main
+    class="person-page"
+    data-person-page
+    data-stagger-reveal
+    style={`--person-bg:${persona.background};--person-ink:${persona.foreground};--person-muted:${persona.mutedForeground}`}
+  >
+    <a class="person-page__back" href={"/"}>
+      <span>Volver atrás</span>
+      <svg viewBox="0 0 13 20" aria-hidden="true">
+        <polyline
+          points="0.5 19.5 3 19.5 12.5 10 3 0.5"
+          transform="translate(13, 0) scale(-1, 1)"
+        />
+      </svg>
     </a>
-    <main
-      class="person-page"
-      data-person-page
-      data-stagger-reveal
-      style={`--person-bg:${persona.background};--person-ink:${persona.foreground};--person-muted:${persona.mutedForeground}`}
-    >
     <div class="person-page__layout">
       <div class="person-page__copy" data-reveal-item>
         <p class="person-label">{persona.title}</p>

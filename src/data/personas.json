@@ -62,5 +62,21 @@
     "LanyardBadgefront": "../../assets/Manudelrey/Perfil.webp",
     "LanyardBadgehover": "../../assets/Manudelrey/Hover.webp",
     "frontImageAlt": "Manuel Del Rey"
+  },
+  {
+    "slug": "enfocafotografias",
+    "name": "Camila Pinto Escobedo",
+    "role": "Fotógrafo",
+    "title": "Fotógrafo",
+    "subtitle": "",
+    "description": "Fotógrafo especializado en contar la energía de cada celebración con imágenes naturales, luminosas y llenas de movimiento.",
+    "background": "#161516",
+    "foreground": "#B38E59",
+    "mutedForeground": "#9F8F97",
+    "profileImage": "../../assets/CamilaPintoEscobedo/images/yo.png",
+    "profileImagePosition": "50% 50%",
+    "LanyardBadgefront": "../../assets/CamilaPintoEscobedo/Perfil.webp",
+    "LanyardBadgehover": "../../assets/CamilaPintoEscobedo/Hover.webp",
+    "frontImageAlt": "Camila Pinto Escobedo"
   }
 ]

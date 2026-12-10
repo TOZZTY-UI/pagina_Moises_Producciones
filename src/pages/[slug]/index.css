@@ -1,33 +1,74 @@
 .person-page__back {
+  /* QA-001: mantener subrayado, flecha y foco visibles sobre el fondo del perfil. */
+  --underline-line: var(--person-ink, var(--palette-white, #f1eef0));
+  --underline-color: var(--person-ink, #b38e59);
+
   position: absolute;
   top: clamp(1.5rem, 4vw, 3rem);
   left: clamp(1.5rem, 8vw, 8rem);
   z-index: 2;
   display: inline-flex;
   align-items: center;
-  gap: .65rem;
+  width: fit-content;
   min-height: 44px;
-  color: var(--person-ink, #b38e59);
-  font-size: .8rem;
-  letter-spacing: .12em;
+  color: var(--underline-color);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: normal;
   text-decoration: none;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 .person-page__back span {
-  font-size: 1.35rem;
-  line-height: 1;
-  transition: transform .2s ease;
+  background-image: linear-gradient(
+    0deg,
+    var(--underline-line) 0%,
+    var(--underline-line) 100%
+  );
+  background-position: 100% 100%;
+  background-repeat: no-repeat;
+  background-size: var(--underline-background-size, 100%) 1px;
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+  transition: background-size 200ms linear;
 }
 
-.person-page__back:hover span,
-.person-page__back:focus-visible span {
-  transform: translateX(-.25rem);
+.person-page__back svg {
+  display: inline;
+  width: 13px;
+  height: 20px;
+  margin-inline-start: 0.25rem;
+  fill: none;
+  stroke: var(--underline-line);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5px;
+  stroke-dasharray: 7.95 30;
+  stroke-dashoffset: 46;
+  transition: stroke-dashoffset 300ms cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.person-page__back:hover,
+.person-page__back:focus-visible {
+  --underline-background-size: 0%;
+}
+
+.person-page__back:hover svg,
+.person-page__back:focus-visible svg {
+  stroke-dashoffset: 26;
 }
 
 .person-page__back:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: .35rem;
+  outline: 2px solid var(--underline-line);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .person-page__back span,
+  .person-page__back svg {
+    transition: none;
+  }
 }
 
 .person-page {
