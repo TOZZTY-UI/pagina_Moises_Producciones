@@ -14,7 +14,6 @@
   min-inline-size: 0;
   min-height: 44px;
   padding-block: 0.5rem;
-  color: var(--palette-white, #f1eef0);
 }
 
 .person-page__back.hero__secondary-cta {
@@ -22,8 +21,17 @@
   font-weight: 700;
 }
 
+.person-page__back.underline {
+  --underline-line: var(--person-ink, var(--palette-white, #f1eef0));
+  color: var(--person-ink, var(--palette-white, #f1eef0));
+}
+
 .person-page__back span {
   background-position: 0% 100%;
+}
+
+.person-page__back.underline:focus-visible {
+  outline-color: var(--underline-line);
 }
 
 .person-page {
@@ -174,5 +182,12 @@ h1 {
 
   .person-page .shape {
     width: min(78vw, 25rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .person-page__back.underline span,
+  .person-page__back.underline svg {
+    transition: none;
   }
 }
