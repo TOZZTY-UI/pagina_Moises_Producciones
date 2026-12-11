@@ -1,103 +1,105 @@
----
-import type { GetStaticPaths } from "astro";
-import LandingPage from "../../layouts/Landing/LandingPage.astro";
-import personas from "@/data/personas.json";
-import Blob from "@/components/ux/blob/blob.astro";
-import Galeria from "@/components/ux/Galeria/Galeria.astro";
-import "./index.css";
+  ---
+  import type { GetStaticPaths } from "astro";
+  import LandingPage from "../../layouts/Landing/LandingPage.astro";
+  import personas from "@/data/personas.json";
+  import Blob from "@/components/ux/blob/blob.astro";
+  import Galeria from "@/components/ux/Galeria/Galeria.astro";
+  import "./index.css";
 
-const profileImages = import.meta.glob(
-  "../../assets/**/*.{webp,jpg,jpeg,png}",
-  {
-    eager: true,
-    query: "?url",
-    import: "default",
-  },
-) as Record<string, string>;
+  const profileImages = import.meta.glob(
+    "../../assets/**/*.{webp,jpg,jpeg,png}",
+    {
+      eager: true,
+      query: "?url",
+      import: "default",
+    },
+  ) as Record<string, string>;
 
-const resolveProfileImage = (path?: string) =>
-  path ? profileImages[path] : undefined;
+  const resolveProfileImage = (path?: string) =>
+    path ? profileImages[path] : undefined;
 
-export const getStaticPaths = (() =>
-  personas.map((persona) => ({
-    params: { slug: persona.slug },
-    props: { persona },
-  }))) satisfies GetStaticPaths;
+  export const getStaticPaths = (() =>
+    personas.map((persona) => ({
+      params: { slug: persona.slug },
+      props: { persona },
+    }))) satisfies GetStaticPaths;
 
-const { persona } = Astro.props;
-const biography = "biography" in persona ? persona.biography : undefined;
-const role = persona.role.toLocaleLowerCase("es");
-const description = persona.description.trim();
-const startsWithRole = description
-  .toLocaleLowerCase("es")
-  .startsWith(`${role} `);
-const descriptionDetails = startsWithRole
-  ? description.slice(persona.role.length).trimStart()
-  : description;
-const metaDescription = startsWithRole
-  ? `${persona.name}, ${role} ${descriptionDetails}`
-  : `${persona.name}, ${role}: ${descriptionDetails}`;
----
+  const { persona } = Astro.props;
+  const biography = "biography" in persona ? persona.biography : undefined;
+  const role = persona.role.toLocaleLowerCase("es");
+  const description = persona.description.trim();
+  const startsWithRole = description
+    .toLocaleLowerCase("es")
+    .startsWith(`${role} `);
+  const descriptionDetails = startsWithRole
+    ? description.slice(persona.role.length).trimStart()
+    : description;
+  const metaDescription = startsWithRole
+    ? `${persona.name}, ${role} ${descriptionDetails}`
+    : `${persona.name}, ${role}: ${descriptionDetails}`;
+  ---
 
-<LandingPage
-  title={`${persona.name} | SaxEventos Producciones`}
-  description={metaDescription}
-  showPreloader={false}
-  showMenu={false}
-  personPage
-  person={{
-    name: persona.name,
-    role: persona.role,
-    description: persona.description,
-  }}
-  navColor={persona.foreground}
-  navMuted={persona.mutedForeground}
-  navBackground={persona.background}
->
-  <main
-    class="person-page"
-    data-person-page
-    data-stagger-reveal
-    style={`--person-bg:${persona.background};--person-ink:${persona.foreground};--person-muted:${persona.mutedForeground}`}
+  <LandingPage
+    title={`${persona.name} | SaxEventos Producciones`}
+    description={metaDescription}
+    showPreloader={false}
+    showMenu={false}
+    personPage
+    person={{
+      name: persona.name,
+      role: persona.role,
+      description: persona.description,
+    }}
+    navColor={persona.foreground}
+    navMuted={persona.mutedForeground}
+    navBackground={persona.background}
   >
-    <a class="person-page__back" href={"/"}>
-      <span>Volver atrás</span>
-      <svg viewBox="0 0 13 20" aria-hidden="true">
-        <polyline
-          points="0.5 19.5 3 19.5 12.5 10 3 0.5"
-          transform="translate(13, 0) scale(-1, 1)"
-        />
-      </svg>
-    </a>
-
-    <div
-      class="person-page__layout"
-      class:list={{ "person-page__layout--with-biography": Boolean(biography) }}
+    <main
+      class="person-page"
+      data-person-page
+      data-stagger-reveal
+      style={`--person-bg:${persona.background};--person-ink:${persona.foreground};--person-muted:${persona.mutedForeground}`}
     >
-      <div class="person-page__copy" data-reveal-item>
-        <p class="person-label">{persona.title}</p>
-        <h1>{persona.name}</h1>
-      </div>
-      <div class="person-page__visual" data-reveal-item>
-        <Blob
-          image={resolveProfileImage(persona.profileImage)}
-          alt={persona.frontImageAlt}
-          imagePosition={persona.profileImagePosition}
-        />
-      </div>
-      {biography && (
-        <section
-          class="person-biography"
-          aria-labelledby="person-biography-title"
+      <header>
+        <a
+          class="underline hero__secondary-cta person-page__back"
+          href="/"
         >
-          <div class="person-biography__content">
-            {biography.map((paragraph) => <p>{paragraph}</p>)}
-          </div>
-        </section>
-      )}
-    </div>
-  </main>
-  <Galeria personSlug={persona.slug} />
-</LandingPage>
+          <svg viewBox="0 0 13 20" aria-hidden="true">
+            <polyline points="12.5 19.5 10 19.5 0.5 10 10 0.5" />
+          </svg>
+          <span>Volver al inicio</span>
+        </a>
+        <p class="person-label">{persona.title}</p>
+      </header>
 
-<script src="../../scripts/person-page.ts"></script>
+      <div
+        class="person-page__layout"
+        class:list={{ "person-page__layout--with-biography": Boolean(biography) }}
+      >
+        <div class="person-page__copy" data-reveal-item>
+          <h1>{persona.name}</h1>
+        </div>
+        <div class="person-page__visual" data-reveal-item>
+          <Blob
+            image={resolveProfileImage(persona.profileImage)}
+            alt={persona.frontImageAlt}
+            imagePosition={persona.profileImagePosition}
+          />
+        </div>
+        {biography && (
+          <section
+            class="person-biography"
+            aria-labelledby="person-biography-title"
+          >
+            <div class="person-biography__content">
+              {biography.map((paragraph) => <p>{paragraph}</p>)}
+            </div>
+          </section>
+        )}
+      </div>
+    </main>
+    <Galeria personSlug={persona.slug} />
+  </LandingPage>
+
+  <script src="../../scripts/person-page.ts"></script>

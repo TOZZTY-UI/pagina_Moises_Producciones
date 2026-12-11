@@ -1,90 +1,46 @@
-.person-page__back {
-  /* QA-001: mantener subrayado, flecha y foco visibles sobre el fondo del perfil. */
-  --underline-line: var(--person-ink, var(--palette-white, #f1eef0));
-  --underline-color: var(--person-ink, #b38e59);
+.person-page > header {
+  display: flex;
+  align-items: center;
+  column-gap: clamp(1rem, 2.5vw, 2rem);
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
 
-  position: absolute;
-  top: clamp(1.5rem, 4vw, 3rem);
-  left: clamp(1.5rem, 8vw, 8rem);
-  z-index: 2;
+.person-page__back {
   display: inline-flex;
   align-items: center;
-  width: fit-content;
+  justify-content: start;
+  gap: 0.65rem;
+  min-inline-size: 0;
   min-height: 44px;
-  color: var(--underline-color);
+  padding-block: 0.5rem;
+  color: var(--palette-white, #f1eef0);
+}
+
+.person-page__back.hero__secondary-cta {
   font-size: 0.9rem;
   font-weight: 700;
-  letter-spacing: normal;
-  text-decoration: none;
-  text-transform: none;
 }
 
 .person-page__back span {
-  background-image: linear-gradient(
-    0deg,
-    var(--underline-line) 0%,
-    var(--underline-line) 100%
-  );
-  background-position: 100% 100%;
-  background-repeat: no-repeat;
-  background-size: var(--underline-background-size, 100%) 1px;
-  font-family: inherit;
-  font-size: 1rem;
-  line-height: 1.5;
-  transition: background-size 200ms linear;
-}
-
-.person-page__back svg {
-  display: inline;
-  width: 13px;
-  height: 20px;
-  margin-inline-start: 0.25rem;
-  fill: none;
-  stroke: var(--underline-line);
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.5px;
-  stroke-dasharray: 7.95 30;
-  stroke-dashoffset: 46;
-  transition: stroke-dashoffset 300ms cubic-bezier(0.3, 1.5, 0.5, 1);
-}
-
-.person-page__back:hover,
-.person-page__back:focus-visible {
-  --underline-background-size: 0%;
-}
-
-.person-page__back:hover svg,
-.person-page__back:focus-visible svg {
-  stroke-dashoffset: 26;
-}
-
-.person-page__back:focus-visible {
-  outline: 2px solid var(--underline-line);
-  outline-offset: 4px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .person-page__back span,
-  .person-page__back svg {
-    transition: none;
-  }
+  background-position: 0% 100%;
 }
 
 .person-page {
   position: relative;
   min-height: 78svh;
-  padding: clamp(8rem, 16vw, 13rem) clamp(1rem, 8vw, 8rem) 5rem;
+  padding: clamp(3rem, 7vw, 6rem) clamp(1rem, 8vw, 8rem) 5rem;
   background: var(--person-bg, #161516);
   color: var(--person-ink, #b38e59);
 }
 
 .person-page__layout {
-  align-items: center;
+  align-items: start;
   display: grid;
-  gap: clamp(3rem, 8vw, 9rem);
-  grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.85fr);
+  gap: clamp(1rem, 8vw, 2rem);
+  grid-template-columns: minmax(0, 1fr) minmax(10rem, 0.85fr);
   margin-inline: auto;
+  margin-block-start: clamp(1rem, 2vw, 1.75rem);
   max-width: 110rem;
 }
 
@@ -93,7 +49,7 @@
   grid-template-areas:
     "copy visual"
     "biography visual";
-  row-gap: clamp(2rem, 4vw, 3.5rem);
+  row-gap: clamp(1rem, 4vw, 3.5rem);
 }
 
 .person-page__copy {
@@ -115,7 +71,8 @@
 }
 
 .person-label {
-  margin: 0 0 1.5rem;
+  max-inline-size: 100%;
+  margin: 0;
   color: var(--person-ink, #b38e59);
   font-size: 0.75rem;
   letter-spacing: 0.18em;
@@ -174,7 +131,7 @@ h1 {
 }
 
 .person-biography__content p {
-  margin: 0;
+  margin: 0 0 0 0.7rem;
   text-wrap: pretty;
 }
 
@@ -183,7 +140,7 @@ h1 {
 }
 
 .person-page .container {
-  min-height: min(62svh, 42rem);
+  min-height: 0;
 }
 
 @media (max-width: 700px) {
@@ -195,19 +152,24 @@ h1 {
     display: flex;
     flex-direction: column;
     align-items: stretch;
+    row-gap: clamp(1.5rem, 6vw, 2rem);
   }
 
   .person-page__layout--with-biography .person-page__visual {
     align-self: center;
   }
 
+  .person-page__layout--with-biography .person-page__visual .container {
+    margin-block-start: 0;
+  }
+
   .person-page__layout--with-biography .person-biography {
-    margin-block-start: clamp(2.5rem, 8vw, 3.5rem);
+    margin-block-start: 0;
   }
 
   .person-page .container {
-    min-height: 26rem;
-    margin-top: 2.5rem;
+    min-height: 0;
+    margin-block-start: clamp(1.5rem, 6vw, 2rem);
   }
 
   .person-page .shape {
