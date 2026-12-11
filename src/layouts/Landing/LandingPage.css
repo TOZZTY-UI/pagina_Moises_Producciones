@@ -20,6 +20,16 @@
   background: var(--color-bg);
 }
 
+html {
+  scrollbar-width: none;
+}
+
+@supports not (scrollbar-width: none) {
+  html::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 * {
   box-sizing: border-box;
 }

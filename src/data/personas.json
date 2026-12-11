@@ -4,8 +4,14 @@
     "name": "Moisés Larenas",
     "role": "Saxofonista",
     "title": "Saxofonista",
-    "subtitle": "",
     "description": "Saxofonista y fundador de SaxEventos. Lleva una presencia elegante y cercana a matrimonios, celebraciones y eventos corporativos.",
+    "biography": [
+      "Soy Moisés Larenas, saxofonista y director de SaxEventos Producciones. Hace más de 25 años tuve la fortuna de convertir mi pasión por la música en mi profesión, un camino que me ha permitido ser parte de momentos realmente especiales en la vida de muchas personas.",
+      "Una de las cosas que más disfruto de mi trabajo es conocer a los novios, escuchar sus sueños, acompañarlos y ayudarlos a hacer realidad ese día que tanto han imaginado.",
+      "Con el paso de los años, mi pasión por la música también me llevó a involucrarme en el maravilloso mundo de la producción de eventos, formando un equipo comprometido con entregar experiencias únicas, cuidando cada detalle con dedicación, responsabilidad y cariño.",
+      "Para mí, cada evento es una historia diferente y una oportunidad de entregar lo mejor de nosotros. Mi mayor satisfacción es ver la felicidad de quienes confían en nuestro trabajo.",
+      "Más que tocar un saxofón o producir un evento, me apasiona crear momentos, transmitir emociones y ser parte de recuerdos que perduren para siempre."
+    ],
     "background": "#8E1A23",
     "foreground": "#FFFFFF",
     "mutedForeground": "rgb(255 255 255 / 0.76)",
@@ -19,9 +25,13 @@
     "slug": "felipe-montupil",
     "name": "Felipe Montupil",
     "role": "Fotógrafo",
-    "title": "Fotógrafo",
-    "subtitle": "",
+    "title": "Fotógrafo profesional",
     "description": "Fotógrafo especializado en contar la energía de cada celebración con imágenes naturales, luminosas y llenas de movimiento.",
+    "biography": [
+      "Destacado fotógrafo con experiencia en matrimonios, eventos corporativos, celebraciones privadas y producciones comerciales, Felipe Montupil encuentra en la fotografía mucho más que una profesión: un arte capaz de detener el tiempo y eternizar las emociones.",
+      "Su pasión por capturar sonrisas, miradas y momentos espontáneos nace de la satisfacción de ver felices a las personas y convertir sus experiencias en recuerdos inolvidables.",
+      "Su compromiso, sensibilidad artística, creatividad y dedicación en cada proyecto le permiten entregar un trabajo de excelencia, donde cada imagen cuenta una historia y cada fotografía se convierte en un testimonio de aquellos instantes que merecen vivir para siempre."
+    ],
     "background": "#9F8F97",
     "foreground": "#161516",
     "mutedForeground": "rgb(22 21 22 / 0.72)",
@@ -36,8 +46,11 @@
     "name": "Diego García",
     "role": "Violinista",
     "title": "Violinista",
-    "subtitle": "",
     "description": "Violinista para ceremonias y recepciones. Su repertorio acompaña cada momento con sensibilidad, intensidad y una interpretación memorable.",
+    "biography": [
+      "Apasionado por la música y su capacidad de transmitir emociones, Diego García encuentra en el violín una forma de conectar con las personas y transformar cada presentación en una experiencia inolvidable. Su propuesta artística combina elegancia, sensibilidad, versatilidad y calidad interpretativa, adaptándose a matrimonios, eventos corporativos, celebraciones privadas y espacios de retail.",
+      "Su compromiso y dedicación se reflejan en cada interpretación, creando atmósferas que despiertan sentimientos y enriquecen los momentos más significativos de la vida. Para Diego, la música es un lenguaje universal que trasciende las palabras, donde cada nota tiene el poder de emocionar, unir corazones y dejar una huella imborrable en quienes la escuchan."
+    ],
     "background": "#161516",
     "foreground": "#B38E59",
     "mutedForeground": "#9F8F97",
@@ -51,9 +64,13 @@
     "slug": "manudelrey",
     "name": "Manuel Del Rey",
     "role": "Guitarra y voz",
-    "title": "Guitarrista y cantante",
-    "subtitle": "",
+    "title": "Cantante, guitarrista y productor musical",
     "description": "Guitarrista y cantante versátil para crear atmósferas íntimas, acompañar celebraciones y sumar una voz cálida a la música en vivo.",
+    "biography": [
+      "Con más de 25 años de trayectoria artística, Manuel del Rey posee una amplia experiencia en amenización y producción musical para el sector retail, matrimonios, eventos corporativos y celebraciones privadas.",
+      "Su propuesta artística combina versatilidad, elegancia y profesionalismo, adaptándose a las necesidades de cada espacio, desde experiencias musicales que fortalecen la identidad de marca y enriquecen el ambiente comercial, hasta momentos inolvidables en bodas y eventos especiales.",
+      "Su sólida trayectoria y compromiso con la excelencia le permiten transformar cada presentación en una experiencia musical única y memorable."
+    ],
     "background": "#B38E59",
     "foreground": "#161516",
     "mutedForeground": "rgb(22 21 22 / 0.72)",
@@ -68,8 +85,11 @@
     "name": "Camila Pinto Escobedo",
     "role": "Fotógrafa",
     "title": "Fotógrafa",
-    "subtitle": "",
     "description": "Fotógrafa especializada en contar la energía de cada celebración con imágenes naturales, luminosas y llenas de movimiento.",
+    "biography": [
+      "Romántica por naturaleza y apasionada por contar historias a través de la fotografía, Camila Pinto Escobedo encuentra su inspiración en el amor, la espontaneidad y la belleza de los pequeños detalles. Su estilo natural, documental y atemporal le permite capturar la esencia de cada matrimonio, retratando emociones auténticas desde una mirada cercana, sensible y discreta.",
+      "Su compromiso va más allá de la fotografía: busca que cada pareja viva plenamente su sueño, inmortalizando aquellas miradas, sonrisas, abrazos y gestos que hablan sin necesidad de palabras. Para Camila, la fotografía es el arte de transformar instantes fugaces en recuerdos eternos, porque son precisamente esos pequeños detalles los que, con el paso de los años, adquieren el mayor significado."
+    ],
     "background": "#161516",
     "foreground": "#B38E59",
     "mutedForeground": "#9F8F97",

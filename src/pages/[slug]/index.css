@@ -74,7 +74,7 @@
 .person-page {
   position: relative;
   min-height: 78svh;
-  padding: clamp(8rem, 16vw, 13rem) clamp(1.5rem, 8vw, 8rem) 5rem;
+  padding: clamp(8rem, 16vw, 13rem) clamp(1rem, 8vw, 8rem) 5rem;
   background: var(--person-bg, #161516);
   color: var(--person-ink, #b38e59);
 }
@@ -88,8 +88,30 @@
   max-width: 110rem;
 }
 
+.person-page__layout--with-biography {
+  align-items: start;
+  grid-template-areas:
+    "copy visual"
+    "biography visual";
+  row-gap: clamp(2rem, 4vw, 3.5rem);
+}
+
 .person-page__copy {
   min-width: 0;
+}
+
+.person-page__layout--with-biography .person-page__copy {
+  grid-area: copy;
+}
+
+.person-page__visual {
+  min-width: 0;
+}
+
+.person-page__layout--with-biography .person-page__visual {
+  grid-area: visual;
+  grid-row: 1 / span 2;
+  align-self: start;
 }
 
 .person-label {
@@ -120,6 +142,46 @@ h1 {
   line-height: 1.6;
 }
 
+.person-page__layout--with-biography .description {
+  color: var(--person-ink, #161516);
+}
+
+.person-biography {
+  max-width: 68ch;
+  min-width: 0;
+  margin: 0;
+}
+  
+.person-page__layout--with-biography .person-biography {
+  grid-area: biography;
+}
+
+.person-biography h2 {
+  margin: 0 0 1.5rem;
+  color: var(--person-ink, #b38e59);
+  font-size: clamp(1.5rem, 2vw, 2rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.person-biography__content {
+  max-width: 68ch;
+  color: var(--person-ink, #161516);
+  font-size: 1.0625rem;
+  line-height: 1.72;
+}
+
+.person-biography__content p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.person-biography__content p + p {
+  margin-block-start: 1.15em;
+}
+
 .person-page .container {
   min-height: min(62svh, 42rem);
 }
@@ -127,6 +189,20 @@ h1 {
 @media (max-width: 700px) {
   .person-page__layout {
     display: block;
+  }
+
+  .person-page__layout--with-biography {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .person-page__layout--with-biography .person-page__visual {
+    align-self: center;
+  }
+
+  .person-page__layout--with-biography .person-biography {
+    margin-block-start: clamp(2.5rem, 8vw, 3.5rem);
   }
 
   .person-page .container {

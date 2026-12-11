@@ -25,6 +25,7 @@ export const getStaticPaths = (() =>
   }))) satisfies GetStaticPaths;
 
 const { persona } = Astro.props;
+const biography = "biography" in persona ? persona.biography : undefined;
 const role = persona.role.toLocaleLowerCase("es");
 const description = persona.description.trim();
 const startsWithRole = description
@@ -68,20 +69,32 @@ const metaDescription = startsWithRole
         />
       </svg>
     </a>
-    <div class="person-page__layout">
+
+    <div
+      class="person-page__layout"
+      class:list={{ "person-page__layout--with-biography": Boolean(biography) }}
+    >
       <div class="person-page__copy" data-reveal-item>
         <p class="person-label">{persona.title}</p>
         <h1>{persona.name}</h1>
-        <p class="role">{persona.role}</p>
-        <p class="description">{persona.description}</p>
       </div>
-      <div data-reveal-item>
+      <div class="person-page__visual" data-reveal-item>
         <Blob
           image={resolveProfileImage(persona.profileImage)}
           alt={persona.frontImageAlt}
           imagePosition={persona.profileImagePosition}
         />
       </div>
+      {biography && (
+        <section
+          class="person-biography"
+          aria-labelledby="person-biography-title"
+        >
+          <div class="person-biography__content">
+            {biography.map((paragraph) => <p>{paragraph}</p>)}
+          </div>
+        </section>
+      )}
     </div>
   </main>
   <Galeria personSlug={persona.slug} />
