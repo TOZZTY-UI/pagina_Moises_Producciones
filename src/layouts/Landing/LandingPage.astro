@@ -103,7 +103,7 @@ const serializedStructuredData = JSON.stringify(structuredData)
   .replace(/&/g, "\\u0026");
 ---
 
-<html lang="es" class:list={{ "section-scroll-page": sectionScroll }}>
+<html lang={seo.language} class:list={{ "section-scroll-page": sectionScroll }}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />

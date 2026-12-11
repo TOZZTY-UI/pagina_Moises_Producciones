@@ -25,11 +25,22 @@ export const getStaticPaths = (() =>
   }))) satisfies GetStaticPaths;
 
 const { persona } = Astro.props;
+const role = persona.role.toLocaleLowerCase("es");
+const description = persona.description.trim();
+const startsWithRole = description
+  .toLocaleLowerCase("es")
+  .startsWith(`${role} `);
+const descriptionDetails = startsWithRole
+  ? description.slice(persona.role.length).trimStart()
+  : description;
+const metaDescription = startsWithRole
+  ? `${persona.name}, ${role} ${descriptionDetails}`
+  : `${persona.name}, ${role}: ${descriptionDetails}`;
 ---
 
 <LandingPage
   title={`${persona.name} | SaxEventos Producciones`}
-  description={`${persona.description} Conoce su perfil y revisa momentos reales de su trabajo.`}
+  description={metaDescription}
   showPreloader={false}
   showMenu={false}
   personPage

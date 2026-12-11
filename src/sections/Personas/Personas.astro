@@ -11,7 +11,7 @@ const imageUrls = import.meta.glob("../../assets/**/*", {
 }) as Record<string, string>;
 
 const resolveImage = (path?: string) => (path ? imageUrls[path] : undefined);
-const profileHref = (slug: string) => `/${encodeURIComponent(slug)}`;
+const profileHref = (slug: string) => `/${encodeURIComponent(slug)}/`;
 ---
 <section
   id="personas"

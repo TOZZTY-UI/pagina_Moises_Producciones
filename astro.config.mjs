@@ -12,10 +12,10 @@ export default defineConfig({
   },
   compressHTML: true,
   redirects: {
-    '/personas/saxeventos': '/saxeventos',
-    '/personas/felipe-montupil': '/felipe-montupil',
-    '/personas/dgviolinista': '/dgviolinista',
-    '/personas/manudelrey': '/manudelrey',
+    '/personas/saxeventos': '/saxeventos/',
+    '/personas/felipe-montupil': '/felipe-montupil/',
+    '/personas/dgviolinista': '/dgviolinista/',
+    '/personas/manudelrey': '/manudelrey/',
   },
   vite: {
     plugins: [tailwindcss()],
